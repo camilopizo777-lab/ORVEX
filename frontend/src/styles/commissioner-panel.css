@@ -1,0 +1,85 @@
+/* Panel ejecutivo del comisionista — estética ORVEX premium */
+.comm-panel { width: min(100%, 1080px); margin: 0 auto; padding: 28px 20px 64px; display: grid; gap: 22px; }
+.comm-header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.comm-eyebrow { font-size: .68rem; font-weight: 900; letter-spacing: .14em; color: #b48642; }
+.comm-header h1 { margin: 6px 0 4px; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 900; letter-spacing: -.02em; color: #1e1e1e; }
+.comm-badge { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 6px 11px; border-radius: 999px; background: #e7f6ec; color: #15803d; font-size: .74rem; font-weight: 800; }
+.comm-country { display: inline-flex; align-items: center; gap: 6px; padding: 9px 13px; border: 1px solid #e6dec8; border-radius: 999px; background: #fff; color: #6b6459; font-size: .76rem; font-weight: 750; }
+
+.comm-link-card { display: grid; gap: 16px; padding: 22px; border: 1px solid #1e1e1e; border-radius: 18px; background: linear-gradient(135deg, #1e1e1e, #2d2718); color: #fff; box-shadow: 0 24px 60px -32px rgba(15,23,42,.8); }
+.comm-link-head { display: flex; align-items: flex-start; gap: 12px; }
+.comm-link-icon { display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 auto; border-radius: 12px; background: rgba(198,164,92,.16); color: #c6a45c; }
+.comm-link-head h2 { margin: 0; font-size: 1.1rem; font-weight: 850; }
+.comm-link-head p { margin: 4px 0 0; font-size: .78rem; color: #c9c2b4; }
+.comm-link-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px; border-radius: 12px; background: rgba(255,255,255,.07); }
+.comm-link-row code { flex: 1; min-width: 240px; color: #f4e4bd; font-size: .8rem; word-break: break-all; }
+.comm-link-row button { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 14px; border: 0; border-radius: 9px; font-size: .76rem; font-weight: 850; cursor: pointer; transition: transform .16s ease; }
+.comm-link-row button:hover { transform: translateY(-1px); }
+.comm-copy { background: #c6a45c; color: #1e1e1e; }
+.comm-share { background: #15803d; color: #fff; }
+.comm-link-hint { color: #c9c2b4; font-size: .72rem; }
+.comm-link-hint strong { color: #c6a45c; }
+
+.comm-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.comm-kpi { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 13px; align-items: center; padding: 18px; border: 1px solid #e8e0d0; border-radius: 16px; background: #fff; }
+.comm-kpi-icon { grid-row: 1 / 3; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; }
+.comm-kpi-icon.gold { background: #f7efdc; color: #a37c34; }
+.comm-kpi-icon.blue { background: #e7f0fa; color: #2563a8; }
+.comm-kpi-icon.green { background: #e7f6ec; color: #15803d; }
+.comm-kpi strong { font-size: 1.4rem; font-weight: 900; line-height: 1; color: #1e1e1e; }
+.comm-kpi small { margin-top: 3px; font-size: .71rem; font-weight: 650; color: #6b6459; }
+
+.comm-payout-card { display: grid; gap: 16px; padding: 22px; border: 1px solid #e6dec8; border-radius: 16px; background: linear-gradient(135deg, #fff, #faf8f5); box-shadow: 0 16px 40px -32px rgba(30,30,30,.55); }
+.comm-payout-heading { display: flex; align-items: flex-start; gap: 12px; }
+.comm-payout-icon { display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 auto; border-radius: 12px; background: #f7efdc; color: #a37c34; }
+.comm-payout-heading h2 { margin: 0; color: #1e1e1e; font-size: 1rem; font-weight: 850; }
+.comm-payout-heading p, .comm-payout-details p { margin: 5px 0 0; color: #6b6459; font-size: .78rem; line-height: 1.55; }
+.comm-payout-details { display: grid; gap: 3px; padding: 13px 15px; border-radius: 12px; background: #fff; }
+.comm-payout-details strong { color: #1e1e1e; }
+.commissioner-payout-methods { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+.commissioner-payout-method { display: flex; min-height: 66px; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #e8e0d0; border-radius: 12px; background: #fff; color: #4b463d; text-align: left; cursor: pointer; transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
+.commissioner-payout-method:hover { transform: translateY(-1px); border-color: #c6a45c; }
+.commissioner-payout-method.selected { border-color: #c6a45c; box-shadow: 0 0 0 2px rgba(198,164,92,.2); background: #fffdf8; }
+.commissioner-payout-method svg { width: 25px; height: 25px; flex: 0 0 auto; }
+.commissioner-payout-method.nequi svg { color: #da0081; }
+.commissioner-payout-method.daviplata svg { color: #ed1c27; }
+.commissioner-payout-method.bancolombia svg { color: #00448d; }
+.commissioner-payout-method.ach > svg { color: #a37c34; }
+.commissioner-payout-method span { font-size: .73rem; font-weight: 850; }
+.commissioner-payout-method small { display: block; margin-top: 2px; color: #7a7368; font-size: .65rem; font-weight: 650; }
+.commissioner-payout-legal { color: #7c6b4d; font-size: .69rem; }
+.comm-payout-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.comm-payout-actions button, .comm-payout-actions a { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; padding: 0 14px; border: 0; border-radius: 9px; background: #c6a45c; color: #1e1e1e; font-size: .76rem; font-weight: 850; text-decoration: none; }
+.comm-payout-actions button { cursor: pointer; }
+.comm-payout-actions button:disabled { cursor: not-allowed; opacity: .52; }
+.comm-payout-actions a { border: 1px solid #e6dec8; background: #fff; color: #6b5428; }
+.comm-payout-actions small { flex: 1 1 100%; color: #7c6b4d; font-size: .72rem; }
+
+.comm-sales { display: grid; gap: 12px; }
+.comm-sales-head { display: flex; align-items: center; justify-content: space-between; }
+.comm-sales-head h2 { margin: 0; font-size: 1.05rem; font-weight: 850; color: #1e1e1e; }
+.comm-sales-head span { font-size: .74rem; color: #6b6459; }
+.comm-table-wrap { overflow-x: auto; border: 1px solid #e8e0d0; border-radius: 14px; background: #fff; }
+.comm-table { width: 100%; border-collapse: collapse; font-size: .8rem; }
+.comm-table th { padding: 12px 14px; border-bottom: 2px solid #ece5d8; background: #faf8f5; text-align: left; font-size: .68rem; font-weight: 850; letter-spacing: .04em; text-transform: uppercase; color: #8a8172; }
+.comm-table td { padding: 12px 14px; border-bottom: 1px solid #f1ece2; color: #1e1e1e; }
+.comm-table code { color: #8a6d34; }
+.comm-paid, .comm-pending { display: inline-flex; padding: 4px 9px; border-radius: 999px; font-size: .68rem; font-weight: 850; }
+.comm-paid { background: #e7f6ec; color: #15803d; }
+.comm-pending { background: #fdf3dd; color: #9a711f; }
+.comm-notice { margin: 0; font-size: .72rem; color: #8a8172; }
+.comm-catalog-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 18px auto 8px; padding: 14px 18px; width: min(100% - 32px, 1120px); border: 1px solid #e6dec8; border-radius: 14px; background: #fffdf8; }
+.comm-catalog-tools div { display: grid; gap: 3px; }
+.comm-catalog-tools strong { color: #1e1e1e; font-size: .83rem; }
+.comm-catalog-tools span { color: #6b6459; font-size: .73rem; }
+.comm-catalog-tools button { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; gap: 7px; padding: 0 14px; border: 0; border-radius: 9px; background: #c6a45c; color: #1e1e1e; font-size: .75rem; font-weight: 850; cursor: pointer; }
+.comm-catalog-tools .comm-catalog-panel-button { border: 1px solid #e6dec8; background: #fff; }
+.commissioner-inventory-note { display: block; margin-top: auto; padding: 12px; border-radius: 9px; background: #faf8f5; color: #6b6459; font-size: .76rem; font-weight: 750; text-align: center; }
+
+/* Panel del dueño de tienda: acceso a su comisionista */
+.store-commissioner-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 0; padding: 16px; border: 1px solid #e6dec8; border-radius: 14px; background: #faf8f5; }
+.store-commissioner-card h2 { margin: 4px 0; font-size: 1rem; font-weight: 850; color: #1e1e1e; }
+.store-commissioner-card p { margin: 0; font-size: .78rem; color: #6b6459; }
+.store-commissioner-card code { color: #8a6d34; }
+
+@media (max-width: 720px) { .comm-kpis { grid-template-columns: 1fr; } .commissioner-payout-methods { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

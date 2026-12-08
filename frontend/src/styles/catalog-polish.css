@@ -1,0 +1,20 @@
+/* Catálogo premium: marcas y nitidez de imagen */
+.orvex-root .product-brand-badge {
+  display: inline-flex; align-items: center; width: fit-content;
+  padding: 3px 8px; border: 1px solid #e6dec8; border-radius: 999px;
+  background: #faf8f5; color: #1e1e1e;
+  font-size: .58rem; font-weight: 900; letter-spacing: .1em;
+  text-transform: uppercase; line-height: 1.3;
+}
+.orvex-root [id="catalog-results"] article > div:first-child {
+  background: #F6F4EF;
+  aspect-ratio: 1 / 1;
+  padding: 14px;
+}
+.orvex-root [id="catalog-results"] article img {
+  object-fit: contain;
+  object-position: center;
+  image-rendering: auto;
+  width: 100%;
+  height: 100%;
+}

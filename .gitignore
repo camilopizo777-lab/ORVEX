@@ -1,0 +1,27 @@
+node_modules/
+.env
+.env.*
+!.env.example
+frontend/dist/
+backend/vendor/
+*.log
+*.tar.gz
+*.zip
+*.sql
+estudio_completo_orvex.html
+.DS_Store
+
+# Android TWA intermediate build files
+android-twa/build/
+android-twa/app/build/
+android-twa/.gradle/
+android-twa/app-release-aligned.apk
+
+
+# Android signing artifacts
+android-twa/*.keystore
+android-twa/*.apk
+android-twa/*.aab
+android-twa/*.idsig
+android-twa/*.jks
+

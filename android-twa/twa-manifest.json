@@ -1,0 +1,42 @@
+{
+  "packageId": "com.orvex.app",
+  "host": "orvex.proyectoscampus.top",
+  "name": "Orvex",
+  "launcherName": "Orvex",
+  "display": "standalone",
+  "themeColor": "#090B0F",
+  "themeColorDark": "#090B0F",
+  "navigationColor": "#090B0F",
+  "navigationColorDark": "#090B0F",
+  "navigationDividerColor": "#090B0F",
+  "navigationDividerColorDark": "#090B0F",
+  "backgroundColor": "#090B0F",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://orvex.proyectoscampus.top/icons/icon-512.png",
+  "maskableIconUrl": "https://orvex.proyectoscampus.top/icons/icon-maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "orvex"
+  },
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://orvex.proyectoscampus.top/manifest.json",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://orvex.proyectoscampus.top/",
+  "minSdkVersion": 24,
+  "orientation": "portrait-primary",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "displayOverride": []
+}

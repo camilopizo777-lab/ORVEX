@@ -1,0 +1,15 @@
+{
+  "name": "ORVEX · Compras al detal",
+  "short_name": "ORVEX",
+  "description": "Marketplace ORVEX — compra gorras al detal desde tu móvil.",
+  "start_url": "/?app=b2c",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF8F5",
+  "theme_color": "#C6A45C",
+  "lang": "es-CO",
+  "icons": [
+    { "src": "/media/imagenes/orvex-logo-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

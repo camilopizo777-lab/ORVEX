@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORVEX — Prototipo navegable</title>
+<style>
+  :root{--gold:#fbbf24;--bg:#f4f4f5;--card:#fff;--ink:#18181b;--muted:#71717a;--line:#e4e4e7;--dark:#121214}
+  *{box-sizing:border-box;font-family:Segoe UI,Arial,sans-serif}
+  body{margin:0;background:var(--bg);color:var(--ink)}
+  header{background:var(--dark);color:#fff;padding:12px 24px;display:flex;align-items:center;gap:24px;position:sticky;top:0;z-index:10}
+  .brand{font-weight:900;letter-spacing:1px;color:var(--gold);font-size:20px}
+  .brand small{display:block;font-size:9px;color:#fff;letter-spacing:3px}
+  nav{display:flex;gap:6px;overflow-x:auto}
+  nav button{background:transparent;border:1px solid #3f3f46;color:#d4d4d8;padding:7px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
+  nav button.active{background:var(--gold);color:#000;border-color:var(--gold);font-weight:bold}
+  main{max-width:1180px;margin:22px auto;padding:0 16px}
+  section{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 6px 20px rgba(0,0,0,.05)}
+  section.active{display:block}
+  h1{margin:0 0 6px;font-size:26px}
+  h2{font-size:17px;margin:22px 0 10px}
+  p{color:var(--muted);line-height:1.5}
+  .hero{height:260px;border-radius:14px;background:linear-gradient(110deg,#121214 0%,#27272a 55%,#3f2f1a 100%);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:28px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 40%,rgba(251,191,36,.25),transparent 45%)}
+  .hero h1{font-size:40px;max-width:480px;line-height:1.05}
+  .hero p{color:#d4d4d8;max-width:430px}
+  .btn{display:inline-block;background:var(--gold);color:#000;font-weight:bold;padding:10px 18px;border-radius:9px;border:none;cursor:pointer;text-decoration:none}
+  .btn.secondary{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+  .thumb{height:96px;background:linear-gradient(135deg,#e4e4e7,#a1a1aa);border-radius:8px;margin-bottom:8px}
+  .card strong{display:block;font-size:13px}
+  .card span{font-size:12px;color:var(--muted)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .panel{background:#18181b;color:#fff;border-radius:12px;padding:18px}
+  .panel h3{margin-top:0;color:var(--gold)}
+  label{display:block;font-size:12px;font-weight:bold;margin:10px 0 4px}
+  input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+  .kpi{background:#fafafa;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .kpi b{font-size:22px;display:block;color:var(--gold)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted)}
+  .tag{background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:bold}
+  .drawer{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .drawer span{background:#f4f4f5;border-radius:20px;padding:7px 12px;font-size:12px}
+  .note{background:#fffbeb;border-left:4px solid var(--gold);padding:10px 14px;border-radius:8px;font-size:13px}
+  @media(max-width:760px){.two,.kpis{grid-template-columns:1fr 1fr}.hero h1{font-size:28px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">ORVEX<small>B2B MARKETPLACE</small></div>
+  <nav>
+    <button class="active" data-s="portada">Portada</button>
+    <button data-s="login">Login</button>
+    <button data-s="admin">Panel Admin</button>
+    <button data-s="cuenta">Mi cuenta B2B</button>
+    <button data-s="checkout">Checkout tienda</button>
+    <button data-s="comisionista">Comisionista</button>
+  </nav>
+</header>
+
+<main>
+<section id="portada" class="active">
+  <div class="hero">
+    <div style="position:relative;z-index:1">
+      <span class="tag">ORVEX · MAYORISTA</span>
+      <h1>Ofertas locas de este mes</h1>
+      <p>Hasta 50% de descuento en referencias seleccionadas para tu tienda.</p>
+      <button class="btn">Ver ofertas</button>
+    </div>
+    <div style="position:relative;z-index:1;font-size:52px">🧢</div>
+  </div>
+  <h2>Categorías</h2>
+  <div class="drawer"><span>🏠 Todas</span><span>🧢 Clásicas</span><span>🚚 Trucker</span><span>🌆 Urbanas</span><span>⚽ Deportivas</span><span>✨ Elegantes</span></div>
+  <h2>Productos destacados</h2>
+  <div class="grid" id="productos"></div>
+  <p class="note">Carrusel con video de fondo silenciado, textosuperpuesto y altura fija. Los datos reales vienen de <b>/api/products</b>.</p>
+</section>
+
+<section id="login">
+  <div style="max-width:420px;margin:20px auto;background:#18181b;color:#fff;padding:26px;border-radius:14px">
+    <div class="brand">ORVEX <small>B2B</small></div>
+    <h1>Bienvenido a ORVEX</h1>
+    <p>Ingresa con tus credenciales para continuar.</p>
+    <label>Correo electrónico</label><input placeholder="correo@empresa.com">
+    <label>Contraseña</label><input type="password" placeholder="••••••••">
+    <button class="btn" style="width:100%;margin-top:16px">INICIAR SESIÓN</button>
+    <button class="btn secondary" style="width:100%;margin-top:8px">¿Nuevo en ORVEX? Solicitar cuenta B2B</button>
+    <p style="text-align:center;margin-top:14px"><a href="#" style="color:var(--gold)">← Regresar a la tienda</a></p>
+  </div>
+</section>
+
+<section id="admin">
+  <h1>Centro de operaciones</h1>
+  <p>Panel de administración · rol <b>admin</b></p>
+  <div class="kpis">
+    <div class="kpi"><span>Ventas confirmadas</span><b>3</b></div>
+    <div class="kpi"><span>Pedidos pendientes</span><b>1</b></div>
+    <div class="kpi"><span>Productos activos</span><b>75</b></div>
+    <div class="kpi"><span>Alertas de stock</span><b>0</b></div>
+  </div>
+  <div class="two">
+    <div class="panel">
+      <h3>Pedidos pendientes</h3>
+      <table><tr><th>Pedido</th><th>Total</th><th>Acción</th></tr>
+        <tr><td>ORV-LAB-...</td><td>$520.000</td><td><button class="btn">Confirmar</button></td></tr>
+      </table>
+    </div>
+    <div class="panel">
+      <h3>Solicitudes B2B</h3>
+      <table><tr><th>Cliente</th><th>Estado</th><th>Acción</th></tr>
+        <tr><td>Empresa Ejemplo</td><td><span class="tag">Pendiente</span></td><td>Aprobar</td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="note">Secciones reales: campañas, pagos, cotizaciones, devoluciones, comisionistas, inventario y gráfico de ventas.</p>
+</section>
+
+<section id="cuenta">
+  <h1>Mis pedidos y comprobantes</h1>
+  <p>Cliente B2B · <b>cliente@orvex.com</b></p>
+  <button class="btn secondary">Gestionar mi tienda</button>
+  <h2>Pedidos</h2>
+  <table><tr><th>Número</th><th>Estado</th><th>Total</th><th>Comprobante</th></tr>
+    <tr><td>ORV-LAB-000001</td><td><span class="tag">Confirmado</span></td><td>$520.000</td><td><button class="btn">Ver / Imprimir</button></td></tr>
+  </table>
+  <h2>Mis cotizaciones</h2>
+  <table><tr><th>Número</th><th>Estado</th><th>Acción</th></tr><tr><td>COT-LAB-000001</td><td>Cotizada</td><td>Aceptar / Rechazar</td></tr></table>
+  <h2>Listas guardadas</h2>
+  <div class="drawer"><span>Reposición frecuente · 3 productos</span><button class="btn">Cargar al carrito</button></div>
+</section>
+
+<section id="checkout">
+  <h1>Finalizar compra</h1>
+  <p>Pedido a <b>Tienda 1</b>. Tu compra y pago son independientes de ORVEX.</p>
+  <div class="two">
+    <div>
+      <h2>1. Tus datos</h2>
+      <label>Nombre completo</label><input value="Ana Pérez">
+      <label>Correo</label><input value="ana@ejemplo.com">
+      <h2>2. Dirección</h2>
+      <label>Dirección</label><input value="Calle 10 # 20-30">
+      <h2>3. Método de pago</h2>
+      <label><input type="radio" checked style="width:auto"> Transferencia Bancolombia</label>
+      <button class="btn" style="margin-top:14px">Confirmar pedido</button>
+    </div>
+    <div class="panel">
+      <h3>Tu pedido</h3>
+      <p>2 × Gorra Clásica Negra ........ $398.000</p>
+      <hr style="border-color:#3f3f46">
+      <p><b>Total: $398.000</b></p>
+      <p style="font-size:12px;color:#a1a1aa">El dueño verifica el pago manualmente ORVEX no cobra ni confirma este pago.</p>
+    </div>
+  </div>
+</section>
+
+<section id="comisionista">
+  <h1>Resumen de comisiones · Tienda 1</h1>
+  <p>Acceso limitado a la tienda asignada. No se muestran datos personales de compradores.</p>
+  <div class="kpis">
+    <div class="kpi"><span>Pedidos confirmados</span><b>1</b></div>
+    <div class="kpi"><span>Unidades vendidas</span><b>2</b></div>
+    <div class="kpi"><span>Comisión de referencia</span><b>5%</b></div>
+  </div>
+  <div class="panel">
+    <h3>Ventas por moneda</h3>
+    <table><tr><th>Moneda</th><th>Ventas</th><th>Comisión estimada</th></tr>
+      <tr><td>COP</td><td>$398.000</td><td>$19.900</td></tr>
+    </table>
+    <p class="note" style="background:#27272a;color:#facc15;border-color:#facc15">Estimación informativa. No representa una liquidación ni obligación de pago.</p>
+  </div>
+</section>
+</main>
+
+<script>
+  const productos = [
+    ['Gorra Clásica Negra','$65.000','24 un.'],
+    ['Gorra Trucker Azul','$72.000','36 un.'],
+    ['Gorra Urbana Blanca','$80.000','18 un.'],
+    ['Gorra Deportiva Roja','$68.000','30 un.'],
+    ['Gorra Elegante Gris','$95.000','12 un.'],
+    ['Gorra Streetwear','$74.000','27 un.'],
+  ];
+  document.getElementById('productos').innerHTML = productos.map(p =>
+    `<div class="card"><div class="thumb"></div><strong>${p[0]}</strong><span>${p[1]} · ${p[2]}</span><br><button class="btn" style="margin-top:8px;font-size:11px">Agregar</button></div>`
+  ).join('');
+
+  document.querySelectorAll('nav button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.s).classList.add('active');
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  });
+</script>
+</body>
+</html>

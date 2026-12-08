@@ -1,0 +1,7 @@
+services:
+  orvex_backend:
+    volumes:
+      - orvex_media:/var/www/storage/app/public
+
+volumes:
+  orvex_media:

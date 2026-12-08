@@ -1,0 +1,13 @@
+# Override SOLO de desarrollo: apunta el backend al PostgreSQL local (pg-castillo).
+# Uso:
+#   $env:PG_PASSWORD = "<SET_PG_PASSWORD>"
+#   docker compose -f compose.yaml -f compose.local.yaml -f compose.dev-postgres.yaml up --build -d
+services:
+  orvex_backend:
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: host.docker.internal
+      DB_PORT: ${PG_PORT:-5434}
+      DB_DATABASE: ${PG_DATABASE:-multitienda_lab}
+      DB_USERNAME: ${PG_USER:-castillo}
+      DB_PASSWORD: ${PG_PASSWORD:?Debes definir PG_PASSWORD en el entorno}

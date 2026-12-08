@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>ORVEX — Diseño de Base de Datos (Presentación)</title>
+<style>
+  *{box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
+  body{margin:0;background:#fafafa;color:#1f2937;padding:18px}
+  h1{text-align:center;font-size:22px;margin:0 0 4px;letter-spacing:.5px}
+  .sub{text-align:center;font-size:11px;color:#6b7280;margin-bottom:14px}
+  .legend{display:flex;gap:14px;justify-content:center;font-size:10px;margin-bottom:14px;flex-wrap:wrap}
+  .legend span{padding:3px 8px;border-radius:10px;border:1px solid #d1d5db;background:#fff}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;position:relative}
+  .group{border-radius:10px;padding:10px;border:1px solid #e5e7eb;background:#fff;min-height:220px}
+  .group h2{font-size:12px;margin:0 0 9px;padding:5px 8px;border-radius:6px;color:#111827;letter-spacing:.4px}
+  .g-access h2{background:#e9d5ff}.g-catalog h2{background:#bfdbfe}.g-stores h2{background:#bbf7d0}
+  .g-orders h2{background:#fed7aa}.g-storeorders h2{background:#fecaca}.g-negotiation h2{background:#c7d2fe}
+  .g-campaigns h2{background:#bbf7d0}.g-support h2{background:#e5e7eb}
+  .table{border:1px solid #d1d5db;border-radius:7px;background:#fff;margin-bottom:9px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .table-head{font-size:11px;font-weight:800;padding:5px 8px;background:#f3f4f6;border-bottom:1px solid #d1d5db;display:flex;justify-content:space-between}
+  .g-access .table-head{background:#f3e8ff}.g-catalog .table-head{background:#eff6ff}.g-stores .table-head{background:#f0fdf4}
+  .g-orders .table-head{background:#fff7ed}.g-storeorders .table-head{background:#fef2f2}.g-negotiation .table-head{background:#eef2ff}
+  .g-campaigns .table-head{background:#f0fdf4}.g-support .table-head{background:#f9fafb}
+  .cols{font-size:9.5px;line-height:1.55;padding:5px 8px;color:#374151}
+  .cols div{display:flex;justify-content:space-between;gap:6px}
+  .cols b{font-weight:600}.pk{color:#b45309;font-weight:800}.fk{color:#2563eb;font-weight:800}
+  .type{color:#9ca3af;font-size:8.5px}
+  svg.relations{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+  svg.relations path{fill:none;stroke:#9ca3af;stroke-width:1;opacity:.65}
+  svg.relations circle{fill:#9ca3af}
+  .footer{text-align:center;font-size:10px;color:#6b7280;margin-top:14px}
+  @media print{body{background:#fff}.grid{grid-template-columns:repeat(3,1fr)}}
+  .present{margin-top:22px;border:1px solid #e5e7eb;border-radius:12px;background:#fff;padding:18px}
+  .present h2{font-size:16px;margin:0 0 12px;color:#111827}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+  .kpi{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1px solid #fcd34d;border-radius:10px;padding:12px;text-align:center}
+  .kpi b{display:block;font-size:24px;color:#92400e}.kpi span{font-size:10px;color:#78350f;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+  .domains{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+  .domain{border:1px solid #d1d5db;border-radius:8px;padding:9px;font-size:10px;background:#f9fafb}
+  .domain b{display:block;font-size:11px;color:#111827;margin-bottom:3px}
+  table.live{width:100%;border-collapse:collapse;font-size:10px;margin-top:8px}
+  table.live th{background:#f3f4f6;text-align:left;padding:6px;border-bottom:2px solid #d1d5db;font-size:9px;text-transform:uppercase;letter-spacing:.4px;color:#4b5563}
+  table.live td{padding:6px;border-bottom:1px solid #e5e7eb;color:#374151}
+  table.live tr:nth-child(even){background:#fcfcfc}
+  .badge{background:#fef3c7;color:#92400e;border-radius:10px;padding:2px 7px;font-weight:800;font-size:9px}
+  .note{background:#eff6ff;border-left:4px solid #3b82f6;padding:9px 12px;border-radius:6px;font-size:10px;color:#1e3a8a;margin-top:12px}
+  @media(max-width:900px){.kpis,.domains{grid-template-columns:repeat(2,1fr)}}
+
+</style>
+</head>
+<body>
+<h1>ORVEX B2B — DISEÑO DE BASE DE DATOS</h1>
+<div class="sub">Modelo entidad-relación por dominios · 24 tablas del negocio + 8 tablas de soporte Laravel · Generado con las migraciones del proyecto</div>
+<div class="legend">
+  <span><b>PK</b> Llave primaria</span><span><b style="color:#2563eb">FK</b> Llave foránea</span>
+  <span>Las líneas muestran relaciones entre tablas</span>
+</div>
+
+<div class="grid" id="grid">
+
+  <div class="group g-access">
+    <h2>1. USUARIOS Y ACCESO</h2>
+    <div class="table" data-table="users"><div class="table-head"><span>users</span><span>👤</span></div><div class="cols">
+      <div><b><span class="pk">PK</span> id</b><span class="type">bigint</span></div>
+      <div><b>name</b><span class="type">varchar</span></div><div><b><span class="fk">UQ</span> email</b><span class="type">varchar</span></div>
+      <div><b>password</b><span class="type">varchar</span></div><div><b>role</b><span class="type">enum</span></div>
+      <div><b>approval_status</b><span class="type">enum</span></div><div><b>country / phone</b><span class="type">varchar</span></div>
+      <div><b><span class="fk">FK</span> store_id</b><span class="type">bigint</span></div><div><b>must_change_password</b><span class="type">bool</span></div>
+    </div></div>
+    <div class="table" data-table="personal_access_tokens"><div class="table-head"><span>personal_access_tokens</span></div><div class="cols">
+      <div><b><span class="pk">PK</span> id</b><span class="type">bigint</span></div><div><b>tokenable_type / id</b><span class="type">morphs</span></div>
+      <div><b>name</b><span class="type">varchar</span></div><div><b>token <span class="fk">UQ</span></b><span class="type">varchar</span></div>
+      <div><b>abilities</b><span class="type">text</span></div><div><b>expires_at</b><span class="type">timestamp</span></div>
+    </div></div>
+    <div class="table" data-table="commissioner_store_assignments"><div class="table-head"><span>commissioner_store_assignments</span></div><div class="cols">
+      <div><b><span class="pk">PK</span> id</b><span class="type">bigint</span></div>
+      <div><b><span class="fk">FK UQ</span> commissioner_user_id</b><span class="type">bigint</span></div>
+      <div><b><span class="fk">FK</span> store_id</b><span class="type">bigint</span></div>
+    </div></div>
+  </div>
+
+  <div class="group g-catalog">
+    <h2>2. CATÁLOGO Y PRECIOS</h2>
+    <div class="table" data-table="product_categories"><div class="table-head"><span>product_categories</span></div><div class="cols">
+      <div><b><span class="pk">PK</span> id</b><span class="type">bigint</span></div><div><b><span class="fk">UQ</span> name</b><span class="type">varchar</span></div>
+      <div><b>slug</b><span class="type">varchar</span></div><div><b>icon</b><span class="type">varchar</span></div><div><b>position</b><span class="type">smallint</span></div>
+    </div></div>
+    <div class="table" data-table="products"><div class="table-head"><span>products</span></div><div class="cols">
+      <div><b><span class="pk">PK</span> id</b><span class="type">bigint</span></div><div><b><span class="fk">FK</span> product_category_id</b><span class="type">bigint</span></div>
+      <div><b>name</b><span class="type">varchar</span></div><div><b><span class="fk">UQ</span> reference</b><span class="type">varchar</span></div>
+      <div><b>description</b><span class="type">text</span></div><div><b>base_price_cop</b><span class="type">bigint</span></div>
+      <div><b>country_prices</b><span class="type">json</span></div><div><b>brand / style / lot_size</b><span class="type">varchar</span></div>
+      <div><b>stock</b><span class="type">integer</span></div><div><b>is_demo / is_published</b><span class="type">bool</span></div>
+    </div></div>
+    <div class="table" data-table="product_volume_prices"><div class="table-head"><span>product_volume_prices</span></div><div class="cols">
+      <div><b><span class="pk">PK</span> id</b><span class="type">bigint</span></div><div><b><span class="fk">FK</span> product_id</b><span class="type">bigint</span></div>
+      <div><b>country</b><span class="type">varchar</span></div><div><b>minimum_quantity</b><span class="type">integer</span></div><div><b>unit_price</b><span class="type">bigint</span></div>
+    </div></div>
+    <div class="table" data-table="product_price_history"><div class="table-head"><span>product_price_history</span></div><div class="cols">
+      <div><b><span class="pk">PK</span> id</b><span class="type">bigint</span></div><div><b><span class="fk">FK</span> product_id / user_id</b><span class="type">bigint</span></div>
+      <div><b>country / currency</b><span class="type">varchar</span></div><div><b>old_price / new_price</b><span class="type">bigint</span></div>
+    </div></div>
+    <div class="table" data-table="product_stock_movements"><div class="table-head"><span>product_stock_movements</span></div><div class="cols">
+      <div><b><span class="pk">PK</span> id</b><span class="type">bigint</span></div><div><b><span class="fk">FK</span> product_id / user_id</b><span class="type">bigint</span></div>
+      <div><b><span class="fk">FK</span> order_id</b><span class="type">bigint</span></div><div><b>type</b><span class="type">varchar</span></div>
+      <div><b>quantity_change</b><span class="type">int</span></div><div><b>stock_before / stock_after</b><span class="type">int</span></div>
+    </div></div>
+  </div>
+
+  <div class="group g-stores">
+    <h2>3. TIENDAS B2B E INVENTARIO</h2>
+    <div class="table" data-table="stores"><div class="table-head"><span>stores</span></div><div class="cols">
+      <div><b><span class="pk">PK</span> id</b><span class="type">bigint</span></div><div><b><span class="fk">FK UQ</span> owner_user_id</b><span class="type">bigint</span></div>
+      <div><b>name</b><span class="type">varchar</span></div><div><b><span class="fk">UQ</span> slug</b><span class="type">varchar</span></div><div><b>status</b><span class="type">varchar</span></div>
+    </div></div>
+    <div class="table" data-table="store_inventory"><div class="table-head"><span>store_inventory</span></div><div class="cols">
+      <div><b><span class="pk">PK</span> id</b><span class="type">bigint</span></div><div><b><span class="fk">FK</span> store_id / product_id</b><span class="type">bigint</span></div>
+      <div><b>stock</b><span class="type">integer</span></div><div><b>retail_prices</b><span class="type">json</span></div><div><b>image_path</b><span class="type">varchar</span></div>
+    </div></div>
+    <div class="table" data-table="store_inventory_movements"><div class="table-head"><span>store_inventory_movements</span></div><div class="cols">
+      <div><b><span class="pk">PK</span> id</b><span class="type">bigint</span></div><div><b><span class="fk">FK</span> store_id / inventory_id</b><span class="type">bigint</span></div>
+      <div><b><span class="fk">FK</span> product_id / order_id</b><span class="type">bigint</span></div><div><b>type</b><span class="type">varchar</span></div>
+      <div><b>quantity_change</b><span class="type">int</span></div><div><b>stock_before / stock_after</b><span class="type">int</span></div>
+    </div></div>
+    <div class="table" data-table="store_payment_methods"><div class="table-head"><span>store_payment_methods</span></div><div class="cols">
+      <div><b><span class="pk">PK</span> id</b><span class="type">bigint</span></div><div><b><span class="fk">FK</span> store_id</b><span class="type">bigint (NULL=ORVEX)</span></div>
+      <div><b>country / method</b><span class="type">varchar</span></div><div><b>label / instructions</b><span class="type">varchar/text</span></div><div><b>enabled</b><span class="type">bool</span></div>
+    </div></div>
+  </div>
+
+  <div class="group g-orders">
+    <h2>4. PEDIDOS MAYORISTAS B2B</h2>
+    <div class="table" data-table="orders"><div class="table-head"><span>orders</span></div><div class="cols">
+      <div><b><span class="pk">PK</span> id</b><span class="type">bigint</span></div><div><b><span class="fk">UQ</span> number</b><span class="type">varchar</span></div>
+      <div><b><span class="fk">FK</span> user_id</b><span class="type">bigint</span></div><div><b>status</b><span class="type">varchar</span></div>
+      <div><b>country / currency</b><span class="type">varchar</span></div><div><b>total</b><span class="type">bigint</span></div>
+      <div><b>payment_method_label</b><span class="type">varchar</span></div><div><b>payment_status</b><span class="type">varchar</span></div>
+      <div><b>wompi_reference <span class="fk">UQ</span></b><span class="type">varchar</span></div><div><b>wompi_transaction_id</b><span class="type">varchar</span></div>
+      <div><b>reviewed_by / reviewed_at</b><span class="type">bigint/ts</span></div><div><b>confirmed_at</b><span class="type">timestamp</span></div>
+    </div></div>
+    <div class="table" data-table="order_items"><div class="table-head"><span>order_items</span></div><div class="cols">
+      <div><b><span class="pk">PK</span> id</b><span class="type">bigint</span></div><div><b><span class="fk">FK</span> order_id / product_id</b><span class="type">bigint</span></div>
+      <div><b>product_name / reference</b><span class="type">varchar</span></div><div><b>quantity</b><span class="type">int</span></div>
+      <div><b>unit_price / subtotal</b><span class="type">bigint</span></div>
+    </div></div>
+    <div class="table" data-table="receipts"><div class="table-head"><span>receipts</span></div><div class="cols">
+      <div><b><span class="pk">PK</span> id</b><span class="type">bigint</span></div><div><b><span class="fk">FK UQ</span> order_id</b><span class="type">bigint</span></div>
+      <div><b><span class="fk">UQ</span> number</b><span class="type">varchar</span></div><div><b>snapshot</b><span class="type">json (inmutable)</span></div><div><b>issued_at</b><span class="type">timestamp</span></div>
+    </div></div>
+  </div>
+
+  <div class="group g-storeorders">
+    <h2>5. PEDIDOS DE TIENDA (PÚBLICOS)</h2>
+    <div class="table" data-table="store_orders"><div class="table-head"><span>store_orders</span></div><div class="cols">
+      <div><b><span class="pk">PK</span> id</b><span class="type">bigint</span></div><div><b><span class="fk">FK</span> store_id</b><span class="type">bigint</span></div>
+      <div><b><span class="fk">UQ</span> number</b><span class="type">varchar</span></div><div><b>status / payment_status</b><span class="type">varchar</span></div>
+      <div><b>country / currency</b><span class="type">varchar</span></div><div><b>payment_method / label</b><span class="type">varchar</span></div>
+      <div><b>payment_instructions</b><span class="type">text</span></div><div><b>customer_name / email / phone</b><span class="type">varchar</span></div>
+      <div><b>shipping_address</b><span class="type">json</span></div><div><b>subtotal / total</b><span class="type">bigint</span></div>
+      <div><b>reviewed_by / reviewed_at</b><span class="type">bigint/ts</span></div><div><b>confirmed_at</b><span class="type">timestamp</span></div>
+    </div></div>
+    <div class="table" data-table="store_order_items"><div class="table-head"><span>store_order_items</span></div><div class="cols">
+      <div><b><span class="pk">PK</span> id</b><span class="type">bigint</span></div><div><b><span class="fk">FK</span> store_order_id</b><span class="type">bigint</span></div>
+      <div><b><span class="fk">FK</span> product_id</b><span class="type">bigint</span></div><div><b>product_name / reference</b><span class="type">varchar</span></div>
+      <div><b>quantity</b><span class="type">int</span></div><div><b>unit_price / subtotal</b><span class="type">bigint</span></div>
+    </div></div>
+  </div>
+
+  <div class="group g-negotiation">
+    <h2>6. NEGOCIACIÓN Y POSTVENTA</h2>
+    <div class="table" data-table="quote_requests"><div class="table-head"><span>quote_requests</span></div><div class="cols">
+      <div><b><span class="pk">PK</span> id</b><span class="type">bigint</span></div><div><b><span class="fk">UQ</span> number</b><span class="type">varchar</span></div>
+      <div><b><span class="fk">FK</span> user_id</b><span class="type">bigint</span></div><div><b>status</b><span class="type">varchar</span></div>
+      <div><b>country / currency</b><span class="type">varchar</span></div><div><b>customer_note / admin_note</b><span class="type">text</span></div>
+      <div><b>total</b><span class="type">bigint</span></div><div><b>valid_until</b><span class="type">date</span></div>
+      <div><b>reviewed_by / reviewed_at</b><span class="type">bigint/ts</span></div>
+    </div></div>
+    <div class="table" data-table="quote_request_items"><div class="table-head"><span>quote_request_items</span></div><div class="cols">
+      <div><b><span class="pk">PK</span> id</b><span class="type">bigint</span></div><div><b><span class="fk">FK</span> quote_request_id</b><span class="type">bigint</span></div>
+      <div><b><span class="fk">FK</span> product_id</b><span class="type">bigint</span></div><div><b>product_name / reference</b><span class="type">varchar</span></div>
+      <div><b>quantity / unit_price / subtotal</b><span class="type">int/bigint</span></div>
+    </div></div>
+    <div class="table" data-table="return_requests"><div class="table-head"><span>return_requests</span></div><div class="cols">
+      <div><b><span class="pk">PK</span> id</b><span class="type">bigint</span></div><div><b><span class="fk">FK</span> order_id / user_id</b><span class="type">bigint</span></div>
+      <div><b>status</b><span class="type">varchar</span></div><div><b>reason</b><span class="type">varchar</span></div>
+      <div><b>description / admin_note</b><span class="type">text</span></div><div><b>reviewed_by / reviewed_at</b><span class="type">bigint/ts</span></div>
+    </div></div>
+    <div class="table" data-table="saved_lists"><div class="table-head"><span>saved_lists</span></div><div class="cols">
+      <div><b><span class="pk">PK</span> id</b><span class="type">bigint</span></div><div><b><span class="fk">FK</span> user_id</b><span class="type">bigint</span></div><div><b>name</b><span class="type">varchar</span></div>
+    </div></div>
+    <div class="table" data-table="saved_list_items"><div class="table-head"><span>saved_list_items</span></div><div class="cols">
+      <div><b><span class="pk">PK</span> id</b><span class="type">bigint</span></div><div><b><span class="fk">FK</span> saved_list_id</b><span class="type">bigint</span></div>
+      <div><b><span class="fk">FK</span> product_id</b><span class="type">bigint</span></div><div><b>quantity</b><span class="type">int</span></div>
+    </div></div>
+  </div>
+
+  <div class="group g-campaigns">
+    <h2>7. CAMPAÑAS Y NOTIFICACIONES</h2>
+    <div class="table" data-table="campaigns"><div class="table-head"><span>campaigns</span></div><div class="cols">
+      <div><b><span class="pk">PK</span> id</b><span class="type">bigint</span></div><div><b>internal_name</b><span class="type">varchar</span></div>
+      <div><b>title / subtitle / description</b><span class="type">varchar/text</span></div><div><b>image_url / image_alt</b><span class="type">varchar</span></div>
+      <div><b>button_text</b><span class="type">varchar</span></div><div><b>destination_type / url</b><span class="type">varchar</span></div>
+      <div><b><span class="fk">FK</span> product_category_id</b><span class="type">bigint</span></div><div><b>starts_at / ends_at</b><span class="type">timestamp</span></div>
+      <div><b>status / position</b><span class="type">varchar/int</span></div><div><b>created_by / updated_by</b><span class="type">bigint</span></div>
+    </div></div>
+    <div class="table" data-table="user_activity_notifications"><div class="table-head"><span>user_activity_notifications</span></div><div class="cols">
+      <div><b><span class="pk">PK</span> id</b><span class="type">bigint</span></div><div><b><span class="fk">FK</span> user_id</b><span class="type">bigint</span></div>
+      <div><b>type</b><span class="type">varchar</span></div><div><b>title / body</b><span class="type">varchar/text</span></div>
+      <div><b>data</b><span class="type">json</span></div><div><b>read_at</b><span class="type">timestamp</span></div>
+    </div></div>
+  </div>
+
+  <div class="group g-support">
+    <h2>8. SOPORTE LARAVEL</h2>
+    <div class="table"><div class="table-head"><span>migrations</span></div><div class="cols"><div><b>id · migration · batch</b></div></div></div>
+    <div class="table"><div class="table-head"><span>cache / cache_locks</span></div><div class="cols"><div><b>key · value · expiration</b></div><div><b>owner · expiration</b></div></div></div>
+    <div class="table"><div class="table-head"><span>jobs / job_batches</span></div><div class="cols"><div><b>id · queue · payload · attempts</b></div><div><b>id · name · total_jobs · pending</b></div></div></div>
+    <div class="table"><div class="table-head"><span>failed_jobs</span></div><div class="cols"><div><b>uuid · connection · queue · exception</b></div></div></div>
+    <div class="table"><div class="table-head"><span>sessions / password_reset_tokens</span></div><div class="cols"><div><b>id · user_id · payload · last_activity</b></div><div><b>email · token · created_at</b></div></div></div>
+  </div>
+
+</div>
+
+<svg class="relations" id="relations"></svg>
+<section class="present">
+  <h2>Presentación ejecutiva del modelo de datos</h2>
+  <div class="kpis">
+    <div class="kpi"><b>24</b><span>Tablas del negocio</span></div>
+    <div class="kpi"><b>8</b><span>Dominios modelados</span></div>
+    <div class="kpi"><b id="kpi-products">—</b><span>Productos en vivo</span></div>
+    <div class="kpi"><b id="kpi-brands">—</b><span>Marcas activas</span></div>
+  </div>
+
+  <div class="domains">
+    <div class="domain"><b>Usuarios y acceso</b>Roles, tokens, aprobación B2B y asignación de comisionistas.</div>
+    <div class="domain"><b>Catálogo y precios</b>Categorías, precios por país, volúmenes e historial de cambios.</div>
+    <div class="domain"><b>Tiendas e inventario</b>Stock asignado, precios de reventa y movimientos por tienda.</div>
+    <div class="domain"><b>Pedidos mayoristas</b>Orden B2B, íitems, descuento central y recibo inmutable.</div>
+    <div class="domain"><b>Pedidos de tienda</b>Compras públicas con reserva de stock y verificación manual.</div>
+    <div class="domain"><b>Negociación</b>Cotizaciones, devoluciones y listas de recompra.</div>
+    <div class="domain"><b>Campañas</b>Banners con destino, vigencia y control editorial.</div>
+    <div class="domain"><b>Notificaciones</b>Actividad por usuario con estado leído/no leído.</div>
+  </div>
+
+  <h2>Datos reales de la base de datos (en vivo)</h2>
+  <table class="live">
+    <thead><tr><th>Ref.</th><th>Producto</th><th>Categoría</th><th>Marca</th><th>Precio COP</th><th>Stock</th></tr></thead>
+    <tbody id="live-body"><tr><td colspan="6">Cargando datos desde /api/products…</td></tr></tbody>
+  </table>
+  <div class="note">Estos registros se leen directamente desde la API del proyecto: al cambiar un dato en la base de datos, esta tabla cambia. El modelo usa snapshots para preservar precios históricos y movimientos de auditoría para el stock.</div>
+</section>
+
+<div class="footer">ORVEX · Diseño de base de datos · Noviembre 2026</div>
+
+<script src="/diseno-bd.js"></script>
+</body>
+</html>

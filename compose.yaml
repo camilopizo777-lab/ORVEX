@@ -1,0 +1,155 @@
+services:
+  orvex_frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_OBJECT_STORAGE_URL: ${VITE_OBJECT_STORAGE_URL:-}
+    container_name: orvex_frontend
+    init: true
+    restart: always
+    depends_on:
+      orvex_backend:
+        condition: service_healthy
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  orvex_backend:
+    build:
+      context: ./backend
+      dockerfile: docker/Dockerfile
+    container_name: orvex_backend
+    init: true
+    restart: always
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      APP_DEBUG: ${APP_DEBUG:-false}
+      APP_LOCALE: es
+      APP_FALLBACK_LOCALE: es
+      APP_URL: ${APP_URL:-https://orvex.proyectoscampus.top}
+      APP_TIMEZONE: America/Bogota
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-https://orvex.proyectoscampus.top}
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /var/www/storage/app/db/database.sqlite
+      CACHE_STORE: file
+      LOG_CHANNEL: stderr
+      LOG_LEVEL: error
+      SESSION_DRIVER: file
+      SESSION_LIFETIME: 120
+      SESSION_SECURE_COOKIE: 'true'
+      SESSION_HTTP_ONLY: 'true'
+      SESSION_SAME_SITE: lax
+      SESSION_ENCRYPT: 'true'
+      SANCTUM_STATEFUL_DOMAINS: ${SANCTUM_STATEFUL_DOMAINS:-orvex.proyectoscampus.top,localhost,localhost:8080,127.0.0.1,127.0.0.1:8080}
+      QUEUE_CONNECTION: ${QUEUE_CONNECTION:-database}
+      ORVEX_SCHEDULER: ${ORVEX_SCHEDULER:-true}
+      FILESYSTEM_DISK: ${FILESYSTEM_DISK:-object}
+      OBJECT_STORAGE_ENDPOINT: ${OBJECT_STORAGE_ENDPOINT:-https://usc1.contabostorage.com}
+      OBJECT_STORAGE_REGION: ${OBJECT_STORAGE_REGION:-default}
+      OBJECT_STORAGE_BUCKET: ${OBJECT_STORAGE_BUCKET:-orvex}
+      OBJECT_STORAGE_PUBLIC_URL: ${OBJECT_STORAGE_PUBLIC_URL:-https://usc1.contabostorage.com/orvex}
+      OBJECT_STORAGE_USE_PATH_STYLE_ENDPOINT: ${OBJECT_STORAGE_USE_PATH_STYLE_ENDPOINT:-true}
+      OBJECT_STORAGE_ACCESS_KEY: ${OBJECT_STORAGE_ACCESS_KEY:-}
+      OBJECT_STORAGE_SECRET_KEY: ${OBJECT_STORAGE_SECRET_KEY:-}
+      ORVEX_DEMO_ACCOUNTS: ${ORVEX_DEMO_ACCOUNTS:-false}
+      ORVEX_DEMO_CATALOG: ${ORVEX_DEMO_CATALOG:-false}
+      OBSERVABILITY_ALERT_EMAIL: ${OBSERVABILITY_ALERT_EMAIL:-admin@orvex.example.com}
+      WOMPI_PUBLIC_KEY: ${WOMPI_PUBLIC_KEY:-}
+      WOMPI_PRIVATE_KEY: ${WOMPI_PRIVATE_KEY:-}
+      WOMPI_INTEGRITY_SECRET: ${WOMPI_INTEGRITY_SECRET:-}
+      WOMPI_EVENTS_SECRET: ${WOMPI_EVENTS_SECRET:-}
+      N99_ENVIOS_BASE_URL: ${N99_ENVIOS_BASE_URL:-https://api.99envios.co}
+      N99_ENVIOS_API_KEY: ${N99_ENVIOS_API_KEY:-}
+      N99_ENVIOS_HMAC_SECRET: ${N99_ENVIOS_HMAC_SECRET:-}
+      N99_ENVIOS_ENVIRONMENT: ${N99_ENVIOS_ENVIRONMENT:-production}
+      N99_ENVIOS_BRANCH_ID: ${N99_ENVIOS_BRANCH_ID:-}
+      N99_ENVIOS_TENANT_ID: ${N99_ENVIOS_TENANT_ID:-}
+      AI_SERVICE_URL: ${AI_SERVICE_URL:-http://orvex_ai:8001}
+    volumes:
+      - orvex_sqlite:/var/www/storage/app/db
+      - orvex_media:/var/www/storage/app/public
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD-SHELL", "php -r '$$c=@file_get_contents(\"http://127.0.0.1/api/health\"); exit($$c !== false && str_contains($$c, \"\\\"estado\\\":\\\"ok\\\"\") ? 0 : 1);'"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 45s
+    logging:
+      driver: json-file
+      options:
+        max-size: 20m
+        max-file: "5"
+
+  orvex_queue:
+    build:
+      context: ./backend
+      dockerfile: docker/Dockerfile
+    container_name: orvex_queue
+    init: true
+    restart: always
+    depends_on:
+      orvex_backend:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      APP_KEY: ${APP_KEY:-}
+      APP_URL: ${APP_URL:-https://orvex.proyectoscampus.top}
+      APP_TIMEZONE: America/Bogota
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /var/www/storage/app/db/database.sqlite
+      CACHE_STORE: file
+      LOG_CHANNEL: stderr
+      LOG_LEVEL: error
+      SESSION_DRIVER: file
+      QUEUE_CONNECTION: ${QUEUE_CONNECTION:-database}
+      ORVEX_SCHEDULER: 'false'
+      FILESYSTEM_DISK: ${FILESYSTEM_DISK:-object}
+      OBJECT_STORAGE_ENDPOINT: ${OBJECT_STORAGE_ENDPOINT:-https://usc1.contabostorage.com}
+      OBJECT_STORAGE_REGION: ${OBJECT_STORAGE_REGION:-default}
+      OBJECT_STORAGE_BUCKET: ${OBJECT_STORAGE_BUCKET:-orvex}
+      OBJECT_STORAGE_PUBLIC_URL: ${OBJECT_STORAGE_PUBLIC_URL:-https://usc1.contabostorage.com/orvex}
+      OBJECT_STORAGE_USE_PATH_STYLE_ENDPOINT: ${OBJECT_STORAGE_USE_PATH_STYLE_ENDPOINT:-true}
+      OBJECT_STORAGE_ACCESS_KEY: ${OBJECT_STORAGE_ACCESS_KEY:-}
+      OBJECT_STORAGE_SECRET_KEY: ${OBJECT_STORAGE_SECRET_KEY:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      WOMPI_EVENTS_SECRET: ${WOMPI_EVENTS_SECRET:-}
+      WOMPI_PUBLIC_KEY: ${WOMPI_PUBLIC_KEY:-}
+      WOMPI_PRIVATE_KEY: ${WOMPI_PRIVATE_KEY:-}
+      WOMPI_INTEGRITY_SECRET: ${WOMPI_INTEGRITY_SECRET:-}
+    volumes:
+      - orvex_sqlite:/var/www/storage/app/db
+      - orvex_media:/var/www/storage/app/public
+    entrypoint: ["/bin/sh", "-c"]
+    command: >
+      "if [ -z \"$$APP_KEY\" ] && [ -f /var/www/storage/app/db/app.key ]; then
+         export APP_KEY=$$(cat /var/www/storage/app/db/app.key);
+       fi &&
+       exec php artisan queue:work --sleep=3 --tries=3 --timeout=120 --max-time=3600"
+    networks:
+      - proxy
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+volumes:
+  orvex_sqlite:
+  orvex_media:
+
+networks:
+  proxy:
+    external: true

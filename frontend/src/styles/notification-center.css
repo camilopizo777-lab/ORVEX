@@ -1,0 +1,61 @@
+/* Centro de notificaciones unificado — estilo Linear/Stripe */
+.notification-center {
+  position: fixed; z-index: 90; top: 70px; right: 20px;
+  width: 380px; max-width: calc(100vw - 24px);
+  max-height: 440px;
+  display: flex; flex-direction: column;
+  border: 1px solid #e6dec8; border-radius: 16px; background: #fff;
+  box-shadow: 0 24px 64px -24px rgba(15,23,42,.45); overflow: hidden;
+}
+.nc-header {
+  position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 14px 16px 11px; border-bottom: 1px solid #f1ece2; background: #fff;
+}
+.nc-title { display: flex; align-items: center; gap: 8px; color: #1e1e1e; }
+.nc-title strong { font-size: .92rem; font-weight: 850; }
+.nc-badge { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #c6a45c; color: #1e1e1e; font-size: .64rem; font-weight: 900; }
+.nc-close { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 7px; background: transparent; color: #6b6459; cursor: pointer; }
+.nc-close:hover { background: #faf8f5; }
+.nc-actions { display: flex; flex-wrap: wrap; gap: 6px; padding: 9px 12px; border-bottom: 1px solid #f1ece2; background: #fff; }
+.nc-actions button { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 0 9px; border: 1px solid #e6dec8; border-radius: 8px; background: #fff; color: #6b6459; font-size: .68rem; font-weight: 750; cursor: pointer; }
+.nc-actions button:hover:not(:disabled) { border-color: #c6a45c; color: #1e1e1e; }
+.nc-actions button:disabled { opacity: .45; cursor: not-allowed; }
+.nc-actions .nc-purge { color: #b91c1c; }
+.nc-controls { position: sticky; top: 0; z-index: 1; display: grid; gap: 8px; padding: 10px 12px; background: #fff; border-bottom: 1px solid #f1ece2; }
+.nc-search { display: flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid #e6dec8; border-radius: 9px; color: #8a8172; }
+.nc-search:focus-within { border-color: #c6a45c; }
+.nc-search input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: #1e1e1e; font-size: .74rem; font-family: inherit; }
+.nc-tabs { display: flex; gap: 4px; }
+.nc-tabs button { flex: 1; padding: 6px 8px; border: 0; border-radius: 7px; background: #f7f3ec; color: #6b6459; font-size: .68rem; font-weight: 750; cursor: pointer; }
+.nc-tabs button.activa { background: #1e1e1e; color: #fff; }
+.nc-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-behavior: smooth; padding: 6px; }
+.nc-item {
+  display: flex; align-items: flex-start; gap: 10px; width: 100%; padding: 10px;
+  border: 0; border-radius: 10px; background: transparent; text-align: left;
+  color: #1e1e1e; cursor: pointer; transition: background .15s ease;
+}
+.nc-item:hover:not(:disabled) { background: #faf8f5; }
+.nc-item.is-read { background: #fbfaf8; opacity: .72; }
+.nc-icon { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 auto; border-radius: 9px; background: #f4f1ea; color: #8a6d34; }
+.nc-icon.cat-payment { background: #e7f6ec; color: #15803d; }
+.nc-icon.cat-shipping { background: #e7f0fa; color: #2563a8; }
+.nc-icon.cat-order { background: #f7efdc; color: #a37c34; }
+.nc-icon.cat-commission { background: #e7f6ec; color: #15803d; }
+.nc-icon.cat-credit { background: #f7efdc; color: #8a6d34; }
+.nc-icon.cat-system { background: #fef3c7; color: #92400e; }
+.nc-body { display: grid; gap: 3px; min-width: 0; flex: 1; }
+.nc-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.nc-row strong { font-size: .76rem; font-weight: 850; line-height: 1.3; }
+.nc-row small { flex: 0 0 auto; font-size: .6rem; color: #8a8172; }
+.nc-summary { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .68rem; line-height: 1.35; color: #6b6459; }
+.nc-summary code { color: #8a6d34; font-weight: 800; font-size: .66rem; }
+.nc-dot { width: 8px; height: 8px; flex: 0 0 auto; margin-top: 6px; border-radius: 50%; background: #2563a8; }
+.nc-check { flex: 0 0 auto; margin-top: 4px; color: #15803d; }
+.nc-empty { display: grid; justify-items: center; gap: 6px; padding: 42px 18px; text-align: center; color: #8a8172; }
+.nc-empty strong { font-size: .84rem; font-weight: 850; color: #1e1e1e; }
+.nc-empty span { font-size: .72rem; }
+
+.notification-trigger { position: relative; }
+@media (max-width: 640px) {
+  .notification-center { position: fixed; top: 64px; right: 8px; left: 8px; width: auto; max-height: calc(100vh - 80px); }
+}

@@ -1,0 +1,2014 @@
+.tracking-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:1400;padding:16px}
+.tracking-panel{background:#fff;border-radius:16px;padding:22px;max-width:640px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+
+.tracking-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.tracking-header h2{margin:4px 0 0;font-size:22px}
+.tracking-map{position:relative;border-radius:14px;overflow:hidden;margin-bottom:16px}
+.tracking-map svg{width:100%;height:auto;display:block}
+.tracking-truck{position:absolute;left:48%;top:32%;font-size:26px;animation:tracking-move 3s ease-in-out infinite alternate}
+@keyframes tracking-move{from{left:42%}to{left:56%}}
+.tracking-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.tracking-step{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:10px;background:#f3f4f6;opacity:.5;font-size:11px;font-weight:800;text-align:center}
+
+.tracking-step.is-done{opacity:1;background:#fef3c7;color:#92400e}
+.tracking-step.is-current{outline:2px solid #fbbf24}
+.tracking-step-icon{font-size:20px}
+.tracking-eta{background:#eff6ff;border-left:4px solid #3b82f6;padding:10px 12px;border-radius:8px;font-size:13px;color:#1e3a8a;margin:12px 0}
+.tracking-timeline{border-left:2px solid #e5e7eb;margin-left:8px;padding-left:18px}
+
+.tracking-event{position:relative;margin-bottom:14px}
+.tracking-event-dot{position:absolute;left:-25px;top:4px;width:12px;height:12px;border-radius:50%;background:#fbbf24;border:2px solid #fff}
+.tracking-event strong{font-size:13px}
+.tracking-event p{margin:3px 0;font-size:12px;color:#6b7280}
+
+.tracking-event small{font-size:10px;color:#9ca3af}
+
+/* Verificacion en dos pasos */
+.twofa-setup{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start;margin-top:16px}
+.twofa-qr{background:#fff;padding:10px;border:1px solid #e5e7eb;border-radius:12px}
+.twofa-qr img{width:220px;height:220px;display:block}
+.twofa-steps p{font-size:13px;margin:0 0 10px;color:var(--text-muted)}
+.twofa-steps code,.twofa-codes code{background:#f3f4f6;border:1px solid #e5e7eb;border-radius:6px;padding:4px 8px;font-size:12px;letter-spacing:1px}
+.twofa-steps label,.twofa-disable label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:800;margin:14px 0 10px}
+.twofa-steps input,.twofa-disable input{max-width:220px;padding:10px;border:1px solid var(--border-color);border-radius:8px;letter-spacing:3px}
+.twofa-codes{margin-top:18px}
+.twofa-codes h3{font-size:14px;margin:0 0 6px}
+.twofa-codes p{font-size:12px;color:var(--text-muted);margin:0 0 10px}
+.twofa-codes>div{display:flex;flex-wrap:wrap;gap:8px}
+.twofa-disable{margin-top:18px;border-top:1px solid var(--border-color);padding-top:16px}
+@media(max-width:760px){.twofa-setup{grid-template-columns:1fr}}
+
+/* Desglose del carrito */
+.cart-breakdown{margin:10px 0;padding:12px;border:1px solid var(--border-color);border-radius:10px;background:var(--bg-card)}
+.cart-breakdown>div{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:3px 0;color:var(--text-muted)}
+.cart-breakdown .cart-total-row{border-top:1px solid var(--border-color);margin-top:8px;padding-top:8px;font-size:14px;font-weight:900;color:var(--text-main)}
+/* Configuracion de precios */
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+.pricing-card{border:1px solid var(--border-color);border-radius:12px;padding:16px;background:var(--bg-card)}
+.pricing-card h3{margin:0 0 14px;font-size:15px}
+.pricing-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.pricing-form label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:800;color:var(--text-muted)}
+.pricing-form input,.pricing-form select{padding:9px;border:1px solid var(--border-color);border-radius:8px;background:var(--input-bg);color:var(--input-text)}
+.pricing-form button{grid-column:1 / -1}
+.pricing-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--border-color);font-size:12px}
+.pricing-row span{color:var(--text-muted)}
+@media(max-width:900px){.pricing-grid,.pricing-form{grid-template-columns:1fr}}
+
+/* ==========================================================================
+   ORVEX � capa de acabado visual y accesibilidad
+   Tokens y utilidades globales que conviven con el sistema existente.
+   ========================================================================== */
+:root {
+    --orvex-gold: #d4af37;
+    --orvex-gold-bright: #fbbf24;
+    --orvex-radius-sm: 10px;
+    --orvex-radius-md: 14px;
+    --orvex-radius-lg: 20px;
+    --orvex-shadow-soft: 0 10px 30px -18px rgba(15, 23, 42, 0.35);
+    --orvex-shadow-gold: 0 18px 45px -22px rgba(212, 175, 55, 0.65);
+    --orvex-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html { scroll-behavior: smooth; }
+
+::selection {
+    background: rgba(212, 175, 55, 0.3);
+    color: inherit;
+}
+
+.orvex-root button:focus-visible,
+.orvex-root a:focus-visible,
+.orvex-root [role="button"]:focus-visible {
+    outline: 2px solid var(--orvex-gold-bright);
+    outline-offset: 3px;
+}
+
+.orvex-root ::-webkit-scrollbar { width: 9px; height: 9px; }
+.orvex-root ::-webkit-scrollbar-track { background: transparent; }
+.orvex-root ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #d4af37, #a77c00);
+    border-radius: 99px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* En m�vil acercamos el medio para recortar el texto incrustado en el video
+   y dejar protagonismo al producto; el texto lo pone el overlay. */
+.orvex-hero-media { transform-origin: center bottom; }
+@media (max-width: 639px) {
+    .orvex-hero-media { opacity: 0.28; transform: none; }
+}
+
+/* ==========================================================================
+   ORVEX � Sistema unificado de campos y superficies (panel admin, B2B,
+   comisionistas, checkout y autenticaci�n).
+   ========================================================================== */
+
+/* Correcci�n: el tema oscuro heredaba input blanco de una regla anterior. */
+
+.orvex-root .auth-form input,
+.orvex-root .auth-form select,
+.orvex-root .auth-form textarea,
+.orvex-root .store-checkout-form input:not([type="radio"]),
+.orvex-root .store-checkout-form select,
+.orvex-root .store-checkout-form textarea,
+.orvex-root .admin-panel-section input:not([type="radio"]):not([type="checkbox"]):not([type="file"]),
+.orvex-root .admin-panel-section select,
+.orvex-root .admin-panel-section textarea,
+.orvex-root .campaign-admin-form input:not([type="file"]),
+.orvex-root .campaign-admin-form select,
+.orvex-root .campaign-admin-form textarea {
+    min-height: 44px;
+    padding: 10px 13px;
+    border: 1px solid var(--border-color);
+    border-radius: 11px;
+    background: var(--input-bg);
+    color: var(--input-text);
+    font-size: .88rem;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 3%);
+    transition: border-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease, background var(--motion-standard) ease;
+}
+
+.orvex-root .auth-form input::placeholder,
+.orvex-root .store-checkout-form input::placeholder,
+.orvex-root .admin-panel-section input::placeholder {
+    color: var(--text-muted);
+    opacity: .72;
+}
+
+.orvex-root .auth-form input:focus,
+.orvex-root .auth-form select:focus,
+.orvex-root .auth-form textarea:focus,
+.orvex-root .store-checkout-form input:not([type="radio"]):focus,
+.orvex-root .store-checkout-form select:focus,
+.orvex-root .admin-panel-section input:focus,
+.orvex-root .admin-panel-section select:focus,
+.orvex-root .admin-panel-section textarea:focus,
+.orvex-root .campaign-admin-form input:focus,
+.orvex-root .campaign-admin-form select:focus,
+.orvex-root .campaign-admin-form textarea:focus {
+    outline: none;
+    border-color: var(--orvex-gold);
+    box-shadow: 0 0 0 4px rgb(212 175 55 / 16%);
+}
+
+.orvex-root input[type="radio"],
+.orvex-root input[type="checkbox"] { accent-color: var(--orvex-gold); }
+
+.orvex-root .admin-primary-action,
+.orvex-root .auth-form button[type="submit"],
+.orvex-root .store-checkout-form button[type="submit"] {
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #d4af37, #a77c00);
+    color: #14110a;
+    box-shadow: 0 12px 26px -14px rgb(212 175 55 / 85%);
+    transition: transform var(--motion-standard) var(--motion-ease), box-shadow var(--motion-standard) ease, filter var(--motion-fast) ease;
+}
+
+.orvex-root .admin-primary-action:hover,
+.orvex-root .auth-form button[type="submit"]:hover,
+.orvex-root .store-checkout-form button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 34px -14px rgb(212 175 55 / 90%);
+    filter: saturate(1.08);
+}
+
+.orvex-root .admin-panel-section,
+.orvex-root .admin-command-center,
+.orvex-root .admin-metric-card,
+.orvex-root .admin-kpi-card,
+.orvex-root .admin-customer-card,
+.orvex-root .customer-quotes-section,
+.orvex-root .customer-saved-lists-section,
+.orvex-root .customer-quote-card,
+.orvex-root .customer-order-card,
+.orvex-root .commissioner-sales-card {
+    border-radius: 18px;
+    box-shadow: 0 16px 44px -30px rgb(15 23 42 / 45%);
+}
+
+.orvex-root .admin-panel-section .admin-empty-state,
+.orvex-root .customer-quotes-section .admin-empty-state,
+.orvex-root .customer-saved-lists-section .admin-empty-state {
+    padding: 24px;
+    border: 1px dashed color-mix(in srgb, var(--admin-line) 82%, var(--orvex-gold));
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--admin-surface) 92%, var(--orvex-gold));
+}
+
+.orvex-root .admin-panel-section table tbody tr,
+
+.orvex-root .admin-panel-section table tbody tr:hover,
+
+
+.orvex-root .animated-login-card {
+    box-shadow: 0 32px 90px -45px rgb(15 23 42 / 55%), 0 0 0 1px rgb(212 175 55 / 18%);
+}
+
+/* ==========================================================================
+   ORVEX � Campos adaptativos: evita desbordes y textos cortados.
+   ========================================================================== */
+.orvex-root .campaign-admin-form label { min-width: 0; }
+.orvex-root .campaign-admin-form input,
+.orvex-root .campaign-admin-form select,
+.orvex-root .campaign-admin-form textarea { min-width: 0; width: 100%; }
+
+.orvex-root .campaign-file-drop {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px dashed var(--admin-line);
+    border-radius: 11px;
+    background: var(--admin-surface);
+    color: var(--admin-text);
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease;
+}
+
+.orvex-root .campaign-file-drop:hover,
+.orvex-root .campaign-file-drop:focus-within {
+    border-color: var(--orvex-gold);
+    box-shadow: 0 0 0 4px rgb(212 175 55 / 14%);
+}
+
+.orvex-root .campaign-file-drop input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.orvex-root .campaign-file-drop-icon {
+    display: grid;
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    place-items: center;
+    border-radius: 7px;
+    background: var(--admin-accent-soft);
+    color: var(--admin-accent);
+    font-size: 1rem;
+    font-weight: 900;
+}
+
+.orvex-root .campaign-file-drop-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: .8rem;
+    font-weight: 650;
+}
+
+.orvex-root .admin-section-heading { gap: 14px; }
+.orvex-root .admin-command-center,
+.orvex-root .admin-command-actions,
+.orvex-root .admin-section-heading,
+.orvex-root .campaign-admin-heading-actions { flex-wrap: wrap; }
+.orvex-root .admin-command-copy,
+.orvex-root .admin-command-actions > * { min-width: 0; }
+.orvex-root .admin-command-copy h1,
+.orvex-root .admin-section-heading h2 { overflow-wrap: anywhere; }
+
+@media (max-width: 1180px) {
+    .orvex-root .campaign-admin-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .orvex-root .campaign-field-wide,
+    .orvex-root .campaign-form-actions { grid-column: span 2; }
+}
+
+@media (max-width: 720px) {
+    .orvex-root .campaign-admin-form { grid-template-columns: minmax(0, 1fr); }
+    .orvex-root .campaign-field-wide,
+    .orvex-root .campaign-form-actions { grid-column: auto; }
+    .orvex-root .admin-section-heading h2 { font-size: 1.3rem; }
+    .orvex-root .admin-command-copy h1 { font-size: 1.7rem; }
+}
+
+/* Estado vac�o unificado con �cono */
+.orvex-root .orvex-empty { display: grid; justify-items: center; gap: 7px; text-align: center; padding: 26px 18px; }
+.orvex-root .orvex-empty-icon {
+    display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 3px;
+    border-radius: 14px; background: var(--admin-accent-soft); color: var(--admin-accent);
+}
+.orvex-root .orvex-empty-title { color: var(--admin-text); font-size: .92rem; font-weight: 800; }
+.orvex-root .orvex-empty-message { color: var(--admin-muted); font-size: .8rem; line-height: 1.5; max-width: 46ch; }
+
+/* Insignias de estado con punto de color */
+.orvex-root.light-theme {
+    --badge-green-bg: #dcfce7; --badge-green-fg: #166534;
+    --badge-gold-bg: #fef3c7; --badge-gold-fg: #92400e;
+    --badge-red-bg: #fee2e2; --badge-red-fg: #991b1b;
+    --badge-blue-bg: #dbeafe; --badge-blue-fg: #1e40af;
+    --badge-purple-bg: #ede9fe; --badge-purple-fg: #5b21b6;
+    --badge-gray-bg: #f1f5f9; --badge-gray-fg: #475569;
+}
+
+.orvex-root .orvex-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: .7rem;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+.orvex-root .orvex-badge-dot {
+    width: 6px;
+    height: 6px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 18%, transparent);
+}
+.orvex-root .orvex-badge-verde { background: var(--badge-green-bg); color: var(--badge-green-fg); }
+.orvex-root .orvex-badge-dorado { background: var(--badge-gold-bg); color: var(--badge-gold-fg); }
+.orvex-root .orvex-badge-rojo { background: var(--badge-red-bg); color: var(--badge-red-fg); }
+.orvex-root .orvex-badge-azul { background: var(--badge-blue-bg); color: var(--badge-blue-fg); }
+.orvex-root .orvex-badge-morado { background: var(--badge-purple-bg); color: var(--badge-purple-fg); }
+.orvex-root .orvex-badge-gris { background: var(--badge-gray-bg); color: var(--badge-gray-fg); }
+
+/* Esqueletos de carga para tablas y tarjetas en todos los paneles */
+.orvex-root .orvex-skeleton { display: grid; gap: 10px; padding: 6px 0; }
+.orvex-root .orvex-skeleton-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 12px; }
+.orvex-root .orvex-skeleton-cell,
+.orvex-root .orvex-skeleton-line {
+    display: block;
+    height: 13px;
+    border-radius: 7px;
+    background: linear-gradient(90deg, var(--admin-surface) 20%, color-mix(in srgb, var(--admin-line) 75%, transparent) 50%, var(--admin-surface) 80%);
+    background-size: 220% 100%;
+    animation: orvex-shimmer 1.35s ease-in-out infinite;
+}
+.orvex-root .orvex-skeleton-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; padding: 6px 0; }
+.orvex-root .orvex-skeleton-card { display: grid; gap: 9px; padding: 16px; border: 1px solid var(--admin-line); border-radius: 14px; background: var(--admin-panel); }
+.orvex-root .orvex-skeleton-line.ancha { width: 78%; height: 15px; }
+.orvex-root .orvex-skeleton-line.media { width: 55%; }
+.orvex-root .orvex-skeleton-line.corta { width: 35%; }
+@keyframes orvex-shimmer { to { background-position: -220% 0; } }
+
+/* Indicador de posiciones del carrusel */
+.orvex-root .campaign-progress { display: grid; gap: 10px; margin: 16px 0; }
+.orvex-root .campaign-progress-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.orvex-root .campaign-progress-label { color: var(--admin-muted); font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .09em; }
+.orvex-root .campaign-progress-count { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: var(--badge-green-bg); color: var(--badge-green-fg); font-size: .74rem; font-weight: 800; }
+.orvex-root .campaign-progress-track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.orvex-root .campaign-progress-slot {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 36px; border: 1px solid var(--admin-line); border-radius: 10px;
+    background: var(--admin-surface); color: var(--admin-muted);
+    font-size: .75rem; font-weight: 800; cursor: pointer;
+    transition: transform var(--motion-fast) ease, box-shadow var(--motion-fast) ease;
+}
+.orvex-root .campaign-progress-slot:not(:disabled):hover { transform: translateY(-2px); box-shadow: var(--admin-shadow); }
+.orvex-root .campaign-progress-slot.es-activo { border-color: transparent; background: var(--badge-green-bg); color: var(--badge-green-fg); }
+.orvex-root .campaign-progress-slot.es-programada { border-color: transparent; background: var(--badge-blue-bg); color: var(--badge-blue-fg); }
+.orvex-root .campaign-progress-slot.es-inactiva { border-color: transparent; background: var(--badge-gray-bg); color: var(--badge-gray-fg); }
+.orvex-root .campaign-progress-slot.es-vacio { border-style: dashed; opacity: .7; cursor: not-allowed; }
+.orvex-root .campaign-progress-legend { display: flex; flex-wrap: wrap; gap: 14px; color: var(--admin-muted); font-size: .68rem; }
+.orvex-root .campaign-progress-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.orvex-root .campaign-progress-legend i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.orvex-root .campaign-progress-legend i.es-activo { background: var(--badge-green-fg); }
+.orvex-root .campaign-progress-legend i.es-programada { background: var(--badge-blue-fg); }
+.orvex-root .campaign-progress-legend i.es-inactiva { background: var(--badge-gray-fg); }
+.orvex-root .campaign-progress-legend i.es-vacio { background: transparent; border: 1px solid var(--admin-line); }
+@media (max-width: 560px) {
+    .orvex-root .campaign-progress-track { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+    .orvex-root .campaign-progress-slot { min-height: 32px; font-size: .68rem; gap: 3px; }
+}
+
+/* Tooltips de ayuda contextual */
+.orvex-root .orvex-help { position: relative; display: inline-flex; align-items: center; vertical-align: middle; }
+.orvex-root .orvex-field-label { display: inline-flex; align-items: center; gap: 5px; }
+.orvex-root .orvex-help-trigger {
+    display: grid; place-items: center; width: 17px; height: 17px; padding: 0;
+    border: 0; border-radius: 50%; background: var(--admin-accent-soft);
+    color: var(--admin-accent); cursor: help;
+    transition: transform var(--motion-fast) ease;
+}
+.orvex-root .orvex-help-trigger:hover { transform: scale(1.12); }
+.orvex-root .orvex-help-bubble {
+    position: absolute; bottom: calc(100% + 9px); left: 50%; z-index: 60;
+    width: max-content; max-width: 230px; padding: 9px 11px;
+    border: 1px solid var(--admin-line); border-radius: 10px;
+    background: var(--admin-panel); color: var(--admin-text);
+    box-shadow: var(--admin-shadow);
+    font-size: .7rem; font-weight: 500; line-height: 1.5; white-space: normal;
+    opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(5px);
+    transition: opacity var(--motion-fast) ease, transform var(--motion-fast) var(--motion-ease);
+}
+.orvex-root .orvex-help-bubble::after {
+    content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+    border: 6px solid transparent; border-top-color: var(--admin-panel);
+}
+.orvex-root .orvex-help:hover .orvex-help-bubble,
+.orvex-root .orvex-help:focus-within .orvex-help-bubble {
+    opacity: 1; transform: translateX(-50%) translateY(0);
+}
+
+/* Selector de moneda discreto en el pie de p�gina */
+.orvex-root .marketplace-footer-bottom { flex-wrap: wrap; gap: 12px 22px; }
+.orvex-root .footer-currency { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; font-size: .7rem; font-weight: 700; color: var(--text-muted); }
+.orvex-root .footer-currency select {
+    min-height: 30px; padding: 4px 9px;
+    border: 1px solid var(--border-color); border-radius: 8px;
+    background: var(--input-bg); color: var(--input-text);
+    font-size: .7rem; font-weight: 700; cursor: pointer;
+}
+
+/* ==========================================================================
+   ORVEX � Pantalla de acceso con identidad propia
+   ========================================================================== */
+.orvex-root .auth-screen {
+    grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr) !important;
+    min-height: 100vh !important;
+    align-items: center;
+    gap: clamp(24px, 5vw, 80px);
+    padding: clamp(24px, 4vw, 64px);
+    background: radial-gradient(circle at 12% 8%, rgb(212 175 55 / 10%), transparent 42%), var(--bg-main);
+}
+
+.orvex-root .auth-brand-panel {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: min(680px, 82vh);
+    padding: clamp(28px, 4vw, 60px);
+    overflow: hidden;
+    border-radius: 28px;
+    background: linear-gradient(150deg, #111214 0%, #191a1f 48%, #0c0d0f 100%);
+    box-shadow: 0 40px 100px -50px rgb(0 0 0 / 90%), inset 0 0 0 1px rgb(212 175 55 / 12%);
+    color: #fff;
+}
+.orvex-root .auth-brand-panel::before {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: radial-gradient(circle at 82% 16%, rgb(212 175 55 / 20%), transparent 46%);
+}
+.orvex-root .auth-brand-glow {
+    position: absolute; right: -120px; bottom: -170px; z-index: -1;
+    width: 440px; height: 440px; border-radius: 50%;
+    background: radial-gradient(circle, rgb(212 175 55 / 20%), transparent 65%);
+    filter: blur(12px);
+}
+.orvex-root .auth-brand-shape { position: absolute; z-index: -1; border: 1px solid rgb(212 175 55 / 16%); border-radius: 50%; }
+.orvex-root .shape-one { width: 440px; height: 440px; top: -170px; right: -130px; }
+.orvex-root .shape-two { width: 280px; height: 280px; top: -90px; right: -50px; }
+.orvex-root .shape-three { width: 130px; height: 130px; bottom: 70px; left: -60px; border-color: rgb(255 255 255 / 9%); }
+
+.orvex-root .auth-brand-eyebrow {
+    color: #fbbf24; font-size: .68rem; font-weight: 900;
+    letter-spacing: .24em; text-transform: uppercase;
+}
+.orvex-root .auth-brand-title {
+    max-width: 15ch; margin: 18px 0 16px;
+    font-size: clamp(2rem, 3.6vw, 3.5rem); font-weight: 900;
+    line-height: 1.04; letter-spacing: -.045em;
+}
+.orvex-root .auth-brand-title em { font-style: normal; color: #fbbf24; }
+.orvex-root .auth-brand-copy { max-width: 44ch; color: rgb(255 255 255 / 68%); font-size: .95rem; line-height: 1.7; }
+.orvex-root .auth-brand-features { display: grid; gap: 13px; margin-top: 34px; }
+.orvex-root .auth-brand-features > div { display: flex; align-items: center; gap: 12px; color: rgb(255 255 255 / 88%); font-size: .85rem; font-weight: 600; }
+.orvex-root .auth-brand-features svg { flex: 0 0 auto; color: #fbbf24; }
+.orvex-root .auth-brand-footer {
+    position: absolute; left: clamp(28px, 4vw, 60px); right: clamp(28px, 4vw, 60px); bottom: 26px;
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    color: rgb(255 255 255 / 38%); font-size: .62rem; letter-spacing: .13em;
+}
+
+.orvex-root .auth-screen .animated-login-card {
+    box-shadow: 0 34px 90px -45px rgb(15 23 42 / 55%), 0 0 0 1px rgb(212 175 55 / 20%);
+}
+
+@media (max-width: 960px) {
+    .orvex-root .auth-screen { grid-template-columns: minmax(0, 1fr) !important; gap: 22px; padding: 22px 16px 40px; }
+    .orvex-root .auth-brand-panel { min-height: 230px; padding: 26px; border-radius: 22px; }
+    .orvex-root .auth-brand-title { font-size: 1.8rem; margin: 12px 0 10px; }
+    .orvex-root .auth-brand-copy { font-size: .82rem; }
+    .orvex-root .auth-brand-features { display: none; }
+    .orvex-root .auth-brand-footer { position: static; margin-top: 16px; }
+}
+
+/* ==========================================================================
+   ORVEX � Checkout de tienda con identidad propia
+   ========================================================================== */
+.orvex-root .store-checkout-page { max-width: 1200px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) 16px 70px; }
+.orvex-root .store-checkout-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
+.orvex-root .checkout-heading-copy h1 { margin: 8px 0 6px; font-size: clamp(2rem, 3.2vw, 2.8rem); font-weight: 900; letter-spacing: -.045em; line-height: 1.05; }
+.orvex-root .checkout-heading-copy p { color: var(--text-muted); font-size: .88rem; }
+.orvex-root .checkout-heading-copy p strong { color: var(--text-main); }
+.orvex-root .checkout-store-badge { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid rgb(212 175 55 / 35%); border-radius: 999px; background: rgb(212 175 55 / 10%); color: var(--admin-accent); font-size: .76rem; font-weight: 800; }
+
+.orvex-root .store-checkout-layout { grid-template-columns: minmax(0, 1.35fr) minmax(300px, .65fr); align-items: start; gap: clamp(20px, 3vw, 40px); }
+.orvex-root .store-checkout-form { display: grid; gap: 16px; padding: 0; border: 0; background: transparent; }
+.orvex-root .checkout-step { display: block; padding: clamp(18px, 2.4vw, 26px); border: 1px solid var(--border-color); border-radius: 18px; background: var(--bg-card); box-shadow: 0 14px 40px -30px rgb(15 23 42 / 45%); }
+.orvex-root .checkout-step-head { display: flex; align-items: flex-start; gap: 13px; margin-bottom: 18px; }
+.orvex-root .checkout-step-number { display: grid; flex: 0 0 auto; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #d4af37, #a77c00); color: #14110a; font-size: .78rem; font-weight: 900; }
+.orvex-root .checkout-step h2 { font-size: 1.05rem; font-weight: 850; }
+.orvex-root .checkout-step-head p { margin: 3px 0 0; color: var(--text-muted); font-size: .75rem; }
+.orvex-root .checkout-step-body { display: grid; gap: 13px; }
+.orvex-root .store-checkout-form section { border-bottom: 0; padding-bottom: 0; }
+
+.orvex-root .store-payment-options { display: grid; gap: 10px; }
+.orvex-root .store-payment-option { position: relative; display: flex; align-items: center; gap: 11px; padding: 13px; border: 1.5px solid var(--border-color); border-radius: 13px; cursor: pointer; transition: border-color var(--motion-fast) ease, background var(--motion-fast) ease, box-shadow var(--motion-fast) ease; }
+.orvex-root .store-payment-option:hover { border-color: var(--orvex-gold); }
+.orvex-root .store-payment-option:has(input:checked) { border-color: var(--orvex-gold); background: rgb(212 175 55 / 9%); box-shadow: 0 0 0 4px rgb(212 175 55 / 13%); }
+.orvex-root .store-payment-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.orvex-root .checkout-payment-icon { display: grid; flex: 0 0 auto; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: rgb(212 175 55 / 14%); color: var(--admin-accent); }
+.orvex-root .checkout-payment-copy { display: grid; flex: 1; min-width: 0; gap: 3px; }
+.orvex-root .checkout-payment-copy strong { font-size: .84rem; }
+.orvex-root .checkout-payment-copy small { color: var(--text-muted); font-size: .7rem; line-height: 1.5; white-space: pre-line; }
+.orvex-root .checkout-payment-check { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--orvex-gold); color: #14110a; opacity: 0; transition: opacity var(--motion-fast) ease; }
+.orvex-root .store-payment-option:has(input:checked) .checkout-payment-check { opacity: 1; }
+.orvex-root .checkout-submit { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; font-size: 1rem; }
+
+.orvex-root .store-checkout-summary { position: sticky; top: 96px; padding: 24px; border: 1px solid rgb(212 175 55 / 22%); border-radius: 20px; background: linear-gradient(160deg, #111214, #1b1c20); color: #fff; box-shadow: 0 30px 70px -40px rgb(0 0 0 / 85%); }
+.orvex-root .checkout-summary-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.orvex-root .checkout-summary-kicker { color: #fbbf24; font-size: .64rem; font-weight: 900; letter-spacing: .18em; }
+.orvex-root .checkout-summary-badge { padding: 4px 10px; border-radius: 999px; background: rgb(212 175 55 / 16%); color: #fbbf24; font-size: .66rem; font-weight: 800; }
+.orvex-root .checkout-summary-lines { display: grid; gap: 13px; margin: 22px 0; }
+.orvex-root .checkout-line { display: flex; align-items: center; gap: 10px; }
+.orvex-root .checkout-line-img { flex: 0 0 auto; width: 46px; height: 46px; overflow: hidden; border-radius: 9px; background: #2a2a2e; }
+.orvex-root .checkout-line-img img { width: 100%; height: 100%; object-fit: cover; }
+.orvex-root .checkout-line-info { display: grid; flex: 1; min-width: 0; gap: 3px; }
+.orvex-root .checkout-line-info strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .8rem; }
+.orvex-root .checkout-line-info small { color: rgb(255 255 255 / 55%); font-size: .7rem; }
+.orvex-root .checkout-line-total { color: #fbbf24; font-size: .8rem; }
+.orvex-root .store-checkout-total { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; border-top: 1px solid rgb(255 255 255 / 13%); }
+.orvex-root .store-checkout-total span { color: rgb(255 255 255 / 65%); font-size: .8rem; }
+.orvex-root .store-checkout-total strong { color: #fbbf24; font-size: 1.4rem; letter-spacing: -.03em; }
+.orvex-root .checkout-summary-note { margin-top: 9px; color: rgb(255 255 255 / 45%); font-size: .7rem; line-height: 1.5; }
+.orvex-root .checkout-summary-trust { display: grid; gap: 9px; margin-top: 22px; padding-top: 18px; border-top: 1px solid rgb(255 255 255 / 13%); }
+.orvex-root .checkout-summary-trust div { display: flex; align-items: center; gap: 9px; color: rgb(255 255 255 / 75%); font-size: .73rem; }
+.orvex-root .checkout-summary-trust svg { flex: 0 0 auto; color: #fbbf24; }
+
+@media (max-width: 900px) {
+    .orvex-root .store-checkout-layout { grid-template-columns: minmax(0, 1fr); }
+    .orvex-root .store-checkout-summary { position: static; }
+}
+
+/* ==========================================================================
+   ORVEX � Centro de operaciones con identidad propia
+   ========================================================================== */
+.orvex-root .admin-command-center {
+    position: relative; isolation: isolate; overflow: hidden;
+    border-color: rgb(212 175 55 / 28%) !important;
+    background: linear-gradient(125deg, #141519 0%, #1e2026 55%, #111216 100%) !important;
+    color: #fff;
+    box-shadow: 0 26px 65px -38px rgb(0 0 0 / 80%);
+}
+.orvex-root .admin-command-center::before {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background-image: linear-gradient(rgb(255 255 255 / 3%) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 3%) 1px, transparent 1px);
+    background-size: 38px 38px;
+    -webkit-mask-image: linear-gradient(90deg, #000, transparent 72%);
+    mask-image: linear-gradient(90deg, #000, transparent 72%);
+}
+.orvex-root .admin-command-center::after {
+    content: ''; position: absolute; right: -60px; top: -120px; z-index: -1;
+    width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle, rgb(212 175 55 / 20%), transparent 65%);
+}
+.orvex-root .admin-command-copy .admin-eyebrow { color: #fbbf24; }
+.orvex-root .admin-command-copy h1 { color: #fff; }
+.orvex-root .admin-command-copy p { color: rgb(255 255 255 / 62%); }
+.orvex-root .admin-command-status {
+    display: flex; width: max-content; align-items: center; gap: 8px;
+    margin-bottom: 14px; padding: 6px 11px;
+    border: 1px solid rgb(212 175 55 / 30%); border-radius: 999px;
+    background: rgb(212 175 55 / 10%);
+    color: #fbbf24; font-size: .62rem; font-weight: 850;
+    letter-spacing: .12em; text-transform: uppercase;
+}
+.orvex-root .admin-live-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 4px rgb(74 222 128 / 18%); animation: orvex-live 2s ease-in-out infinite; }
+.orvex-root .admin-status-divider { opacity: .45; }
+@keyframes orvex-live { 50% { box-shadow: 0 0 0 7px rgb(74 222 128 / 4%); } }
+
+.orvex-root .admin-kpi-card { position: relative; overflow: hidden; padding: 20px; }
+.orvex-root .admin-kpi-card::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--kpi-color); }
+.orvex-root .tone-gold { --kpi-color: #b48628; --kpi-soft: rgb(180 134 40 / 13%); }
+.orvex-root .tone-blue { --kpi-color: #3b82f6; --kpi-soft: rgb(59 130 246 / 13%); }
+.orvex-root .tone-green { --kpi-color: #16a34a; --kpi-soft: rgb(22 163 74 / 13%); }
+.orvex-root .tone-rose { --kpi-color: #e11d48; --kpi-soft: rgb(225 29 72 / 13%); }
+.orvex-root .kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.orvex-root .kpi-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--kpi-soft); color: var(--kpi-color); }
+.orvex-root .kpi-badge { padding: 4px 8px; border-radius: 999px; background: var(--kpi-soft); color: var(--kpi-color); font-size: .58rem; font-weight: 850; letter-spacing: .09em; text-transform: uppercase; }
+.orvex-root .admin-kpi-card .kpi-label { color: var(--admin-muted); font-size: .74rem; font-weight: 750; }
+.orvex-root .admin-kpi-card strong { font-size: 2rem; line-height: 1.1; }
+.orvex-root .admin-kpi-card small { color: var(--admin-muted); font-size: .68rem; }
+
+/* ==========================================================================
+   ORVEX � Paleta pastel para los paneles con identidad propia.
+   Respeta crema/marfil/dorado en tema claro y un marr�n c�lido en oscuro.
+   ========================================================================== */
+.orvex-root.light-theme {
+    --orvex-panel-bg: linear-gradient(150deg, #fffdf8 0%, #fcf6e8 52%, #f5ecd8 100%);
+    --orvex-panel-text: #1f2937;
+    --orvex-panel-muted: #75694f;
+    --orvex-panel-gold: #a77c00;
+    --orvex-panel-line: rgb(180 134 40 / 18%);
+    --orvex-panel-glow: rgb(212 175 55 / 18%);
+}
+
+.orvex-root .auth-brand-panel {
+    background: var(--orvex-panel-bg) !important;
+    color: var(--orvex-panel-text);
+    box-shadow: 0 30px 70px -45px rgb(31 41 55 / 35%), inset 0 0 0 1px var(--orvex-panel-line);
+}
+.orvex-root .auth-brand-panel::before { background: radial-gradient(circle at 82% 16%, var(--orvex-panel-glow), transparent 46%); }
+.orvex-root .auth-brand-glow { background: radial-gradient(circle, var(--orvex-panel-glow), transparent 65%); }
+.orvex-root .auth-brand-shape, .orvex-root .shape-three { border-color: var(--orvex-panel-line); }
+.orvex-root .auth-brand-eyebrow,
+.orvex-root .auth-brand-title em,
+.orvex-root .auth-brand-features svg { color: var(--orvex-panel-gold); }
+.orvex-root .auth-brand-title { color: var(--orvex-panel-text); }
+.orvex-root .auth-brand-copy { color: var(--orvex-panel-muted); }
+.orvex-root .auth-brand-features > div { color: var(--orvex-panel-text); }
+.orvex-root .auth-brand-footer { color: var(--orvex-panel-muted); }
+
+.orvex-root .store-checkout-summary {
+    background: var(--orvex-panel-bg) !important;
+    color: var(--orvex-panel-text);
+    border-color: var(--orvex-panel-line) !important;
+    box-shadow: 0 24px 60px -40px rgb(31 41 55 / 35%);
+}
+.orvex-root .checkout-summary-kicker,
+.orvex-root .checkout-line-total,
+.orvex-root .store-checkout-total strong,
+.orvex-root .checkout-summary-trust svg { color: var(--orvex-panel-gold); }
+.orvex-root .checkout-summary-badge { background: var(--orvex-panel-glow); color: var(--orvex-panel-gold); }
+.orvex-root .checkout-line-img { background: var(--orvex-panel-glow); }
+.orvex-root .checkout-line-info small,
+.orvex-root .checkout-summary-note,
+.orvex-root .store-checkout-total span { color: var(--orvex-panel-muted); }
+.orvex-root .store-checkout-total,
+.orvex-root .checkout-summary-trust { border-top-color: var(--orvex-panel-line); }
+.orvex-root .checkout-summary-trust div { color: var(--orvex-panel-text); }
+
+.orvex-root .admin-command-center {
+    background: var(--orvex-panel-bg) !important;
+    color: var(--orvex-panel-text);
+    border-color: var(--orvex-panel-line) !important;
+    box-shadow: 0 20px 50px -35px rgb(31 41 55 / 35%);
+}
+.orvex-root .admin-command-center::before {
+    background-image: linear-gradient(var(--orvex-panel-line) 1px, transparent 1px), linear-gradient(90deg, var(--orvex-panel-line) 1px, transparent 1px);
+}
+.orvex-root .admin-command-copy .admin-eyebrow { color: var(--orvex-panel-gold); }
+.orvex-root .admin-command-copy h1 { color: var(--orvex-panel-text); }
+.orvex-root .admin-command-copy p { color: var(--orvex-panel-muted); }
+.orvex-root .admin-command-status { background: var(--orvex-panel-glow); border-color: var(--orvex-panel-line); color: var(--orvex-panel-gold); }
+
+/* Seguimiento B2B: paleta pastel e �conos vectoriales */
+.orvex-root.light-theme { --orvex-track-surface: #fffdf8; }
+
+.orvex-root .tracking-overlay { background: rgb(31 41 55 / 45%); backdrop-filter: blur(4px); }
+.orvex-root .tracking-panel {
+    background: var(--orvex-panel-bg); color: var(--orvex-panel-text);
+    border: 1px solid var(--orvex-panel-line); border-radius: 22px;
+    padding: 24px; max-width: 680px;
+    box-shadow: 0 30px 70px -40px rgb(31 41 55 / 45%);
+}
+.orvex-root .tracking-header h2 { font-size: 1.6rem; letter-spacing: -.03em; }
+.orvex-root .tracking-header p { margin-top: 5px; color: var(--orvex-panel-muted); font-size: .8rem; }
+.orvex-root .tracking-map { border: 1px solid var(--orvex-panel-line); border-radius: 16px; box-shadow: 0 10px 30px -20px rgb(31 41 55 / 35%); }
+.orvex-root .tracking-truck {
+    display: grid; place-items: center; left: 46%; top: 34%;
+    width: 32px; height: 32px; border-radius: 10px;
+    background: var(--orvex-panel-glow); color: var(--orvex-panel-gold);
+    border: 1px solid var(--orvex-panel-line); font-size: 0;
+}
+.orvex-root .tracking-steps { gap: 7px; }
+.orvex-root .tracking-step { background: var(--orvex-panel-glow); color: var(--orvex-panel-muted); border-radius: 12px; padding: 11px 4px; }
+.orvex-root .tracking-step.is-done { background: rgb(212 175 55 / 16%); color: var(--orvex-panel-gold); }
+.orvex-root .tracking-step.is-current { outline: 2px solid var(--orvex-panel-gold); background: rgb(212 175 55 / 24%); }
+.orvex-root .tracking-step-icon { display: grid; place-items: center; }
+.orvex-root .tracking-eta {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--orvex-panel-glow); border-left: 3px solid var(--orvex-panel-gold);
+    color: var(--orvex-panel-text); border-radius: 10px;
+}
+.orvex-root .tracking-eta svg { color: var(--orvex-panel-gold); flex: 0 0 auto; }
+.orvex-root .tracking-timeline { border-left-color: var(--orvex-panel-line); }
+.orvex-root .tracking-event-dot { background: var(--orvex-panel-gold); border-color: var(--orvex-track-surface); }
+.orvex-root .tracking-event strong { color: var(--orvex-panel-text); }
+.orvex-root .tracking-event p { color: var(--orvex-panel-muted); }
+.orvex-root .tracking-event small { display: flex; align-items: center; gap: 3px; color: var(--orvex-panel-muted); }
+
+/* Minimapa de entrega (B2B y cliente ordinario) */
+.orvex-root .delivery-minimap { display: grid; gap: 10px; }
+.orvex-root .delivery-minimap-canvas { position: relative; overflow: hidden; border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 18%)); border-radius: 14px; }
+.orvex-root .delivery-minimap-canvas svg { display: block; width: 100%; height: auto; }
+.orvex-root .delivery-minimap-truck {
+    position: absolute; left: 46%; top: 32%;
+    display: grid; place-items: center; width: 30px; height: 30px;
+    border: 1px solid rgb(180 134 40 / 22%); border-radius: 9px;
+    background: rgb(212 175 55 / 18%); color: #a77c00;
+}
+.orvex-root .delivery-minimap-eta {
+    display: flex; align-items: center; gap: 8px;
+    padding: 9px 12px; border-radius: 10px;
+    background: rgb(212 175 55 / 11%); color: var(--text-main);
+    font-size: .76rem;
+}
+.orvex-root .delivery-minimap-eta svg { flex: 0 0 auto; color: #a77c00; }
+.orvex-root .delivery-minimap-entregado { display: inline-flex; align-items: center; gap: 6px; color: #15803d; font-size: .74rem; font-weight: 800; }
+.orvex-root .store-confirmation-map {
+    margin: 20px 0; padding: 20px; border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 18%));
+    border-radius: 18px; background: var(--orvex-panel-bg, #fffdf8);
+}
+.orvex-root .store-confirmation-map h2 { margin: 7px 0 14px; font-size: 1.15rem; }
+.orvex-root .store-confirmation-map p { margin-top: 10px; color: var(--text-muted); font-size: .75rem; }
+
+/* ==========================================================================
+   ORVEX · Crea tu gorra — configurador con vista previa pseudo-3D
+   ========================================================================== */
+.orvex-root .cap-customizer { max-width: 1220px; margin: 0 auto; padding: clamp(26px, 4vw, 52px) 16px 70px; }
+.orvex-root .cap-customizer-head { text-align: center; margin-bottom: 30px; }
+.orvex-root .cap-customizer-head .admin-soft-action { margin-bottom: 16px; }
+.orvex-root .cap-customizer-head h1 { margin: 9px 0 8px; font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 900; letter-spacing: -.045em; line-height: 1.06; }
+.orvex-root .cap-customizer-head h1 em { font-style: normal; color: var(--orvex-gold); }
+.orvex-root .cap-customizer-head p { color: var(--text-muted); font-size: .9rem; }
+.orvex-root .cap-customizer-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+
+.orvex-root .cap-preview-panel { padding: 22px; border: 1px solid rgb(180 134 40 / 20%); border-radius: 24px; background: var(--orvex-panel-bg, #fffdf8); box-shadow: 0 24px 60px -40px rgb(31 41 55 / 35%); }
+.orvex-root .cap-preview-stage { position: relative; display: grid; place-items: center; min-height: 420px; overflow: hidden; border-radius: 18px; background: radial-gradient(circle at 50% 35%, rgb(212 175 55 / 12%), transparent 62%); cursor: grab; touch-action: none; }
+.orvex-root .cap-preview-stage:active { cursor: grabbing; }
+.orvex-root .cap-rotation { width: min(100%, 540px); transform-style: preserve-3d; will-change: transform; }
+.orvex-root .cap-rotation svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 16px rgb(31 41 55 / 18%)); }
+.orvex-root .cap-hint { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; background: rgb(255 255 255 / 80%); color: var(--text-muted); font-size: .7rem; font-weight: 700; white-space: nowrap; }
+.orvex-root .cap-rotation-control { display: flex; align-items: center; gap: 10px; margin-top: 14px; color: var(--orvex-gold); font-size: .75rem; font-weight: 800; }
+.orvex-root .cap-rotation-control input { flex: 1; accent-color: var(--orvex-gold); }
+
+.orvex-root .cap-options-panel { display: grid; gap: 18px; padding: 24px; border: 1px solid var(--border-color); border-radius: 24px; background: var(--bg-card); box-shadow: 0 18px 44px -34px rgb(15 23 42 / 40%); }
+.orvex-root .cap-options-head { display: flex; align-items: center; gap: 9px; font-size: 1.05rem; font-weight: 850; color: var(--text-main); }
+.orvex-root .cap-options-head svg { color: var(--orvex-gold); }
+.orvex-root .cap-option-group { display: grid; gap: 9px; }
+.orvex-root .cap-option-label { color: var(--text-muted); font-size: .7rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+.orvex-root .cap-option-group small { color: var(--text-muted); font-size: .72rem; font-weight: 700; }
+.orvex-root .cap-chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.orvex-root .cap-chip { padding: 9px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--bg-box); color: var(--text-main); font-size: .78rem; font-weight: 750; cursor: pointer; transition: all var(--motion-fast) ease; }
+.orvex-root .cap-chip:hover { border-color: var(--orvex-gold); }
+.orvex-root .cap-chip.activo { border-color: var(--orvex-gold); background: rgb(212 175 55 / 14%); color: var(--orvex-gold); }
+.orvex-root .cap-swatches { display: flex; flex-wrap: wrap; gap: 9px; }
+.orvex-root .cap-swatch { width: 30px; height: 30px; padding: 0; border: 2px solid var(--bg-card); border-radius: 50%; box-shadow: 0 0 0 1px var(--border-color); cursor: pointer; transition: transform var(--motion-fast) ease, box-shadow var(--motion-fast) ease; }
+.orvex-root .cap-swatch:hover { transform: scale(1.12); }
+.orvex-root .cap-swatch.activo { box-shadow: 0 0 0 2px var(--orvex-gold); transform: scale(1.1); }
+.orvex-root .cap-summary { display: flex; gap: 10px; padding: 13px; border-radius: 13px; background: rgb(212 175 55 / 11%); }
+.orvex-root .cap-summary svg { flex: 0 0 auto; color: var(--orvex-gold); }
+.orvex-root .cap-summary div { display: grid; gap: 3px; }
+.orvex-root .cap-summary strong { font-size: .82rem; }
+.orvex-root .cap-summary span { color: var(--text-muted); font-size: .72rem; }
+.orvex-root .cap-save { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; }
+.orvex-root .cap-saved { display: flex; align-items: center; gap: 7px; padding: 10px 12px; border-radius: 10px; background: #dcfce7; color: #166534; font-size: .76rem; font-weight: 750; }
+
+@media (max-width: 960px) {
+    .orvex-root .cap-customizer-layout { grid-template-columns: minmax(0, 1fr); }
+    .orvex-root .cap-preview-stage { min-height: 320px; }
+    .orvex-root .cap-customizer-head h1 { font-size: 1.9rem; }
+}
+
+/* ==========================================================================
+   ORVEX · Crea tu gorra — configurador con vista previa pseudo-3D
+   ========================================================================== */
+.orvex-root .cap-customizer { max-width: 1220px; margin: 0 auto; padding: clamp(26px, 4vw, 52px) 16px 70px; }
+.orvex-root .cap-customizer-head { text-align: center; margin-bottom: 30px; }
+.orvex-root .cap-customizer-head .admin-soft-action { display: flex; width: max-content; margin: 0 auto 16px; }
+.orvex-root .cap-customizer-head h1 { margin: 9px 0 8px; font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 900; letter-spacing: -.045em; line-height: 1.06; }
+.orvex-root .cap-customizer-head h1 em { font-style: normal; color: var(--orvex-gold); }
+.orvex-root .cap-customizer-head p { color: var(--text-muted); font-size: .9rem; }
+.orvex-root .cap-customizer-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+
+.orvex-root .cap-preview-panel { padding: 22px; border: 1px solid rgb(180 134 40 / 20%); border-radius: 24px; background: var(--orvex-panel-bg, #fffdf8); box-shadow: 0 24px 60px -40px rgb(31 41 55 / 35%); }
+.orvex-root .cap-preview-stage { position: relative; display: grid; place-items: center; min-height: 420px; overflow: hidden; border-radius: 18px; background: radial-gradient(circle at 50% 35%, rgb(212 175 55 / 12%), transparent 62%); cursor: grab; touch-action: none; }
+.orvex-root .cap-preview-stage:active { cursor: grabbing; }
+.orvex-root .cap-rotation { width: min(100%, 540px); transform-style: preserve-3d; will-change: transform; }
+.orvex-root .cap-rotation svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 16px rgb(31 41 55 / 18%)); }
+.orvex-root .cap-hint { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; background: rgb(255 255 255 / 80%); color: var(--text-muted); font-size: .7rem; font-weight: 700; white-space: nowrap; }
+.orvex-root .cap-rotation-control { display: flex; align-items: center; gap: 10px; margin-top: 14px; color: var(--orvex-gold); font-size: .75rem; font-weight: 800; }
+.orvex-root .cap-rotation-control input { flex: 1; accent-color: var(--orvex-gold); }
+
+.orvex-root .cap-options-panel { display: grid; gap: 18px; padding: 24px; border: 1px solid var(--border-color); border-radius: 24px; background: var(--bg-card); box-shadow: 0 18px 44px -34px rgb(15 23 42 / 40%); }
+.orvex-root .cap-options-head { display: flex; align-items: center; gap: 9px; font-size: 1.05rem; font-weight: 850; color: var(--text-main); }
+.orvex-root .cap-options-head svg { color: var(--orvex-gold); }
+.orvex-root .cap-option-group { display: grid; gap: 9px; }
+.orvex-root .cap-option-label { color: var(--text-muted); font-size: .7rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+.orvex-root .cap-option-group small { color: var(--text-muted); font-size: .72rem; font-weight: 700; }
+.orvex-root .cap-chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.orvex-root .cap-chip { padding: 9px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--bg-box); color: var(--text-main); font-size: .78rem; font-weight: 750; cursor: pointer; transition: all var(--motion-fast) ease; }
+.orvex-root .cap-chip:hover { border-color: var(--orvex-gold); }
+.orvex-root .cap-chip.activo { border-color: var(--orvex-gold); background: rgb(212 175 55 / 14%); color: var(--orvex-gold); }
+.orvex-root .cap-swatches { display: flex; flex-wrap: wrap; gap: 9px; }
+.orvex-root .cap-swatch { width: 30px; height: 30px; padding: 0; border: 2px solid var(--bg-card); border-radius: 50%; box-shadow: 0 0 0 1px var(--border-color); cursor: pointer; transition: transform var(--motion-fast) ease, box-shadow var(--motion-fast) ease; }
+.orvex-root .cap-swatch:hover { transform: scale(1.12); }
+.orvex-root .cap-swatch.activo { box-shadow: 0 0 0 2px var(--orvex-gold); transform: scale(1.1); }
+.orvex-root .cap-summary { display: flex; gap: 10px; padding: 13px; border-radius: 13px; background: rgb(212 175 55 / 11%); }
+.orvex-root .cap-summary svg { flex: 0 0 auto; color: var(--orvex-gold); }
+.orvex-root .cap-summary div { display: grid; gap: 3px; }
+.orvex-root .cap-summary strong { font-size: .82rem; }
+.orvex-root .cap-summary span { color: var(--text-muted); font-size: .72rem; }
+.orvex-root .cap-save { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; }
+.orvex-root .cap-saved { display: flex; align-items: center; gap: 7px; padding: 10px 12px; border-radius: 10px; background: #dcfce7; color: #166534; font-size: .76rem; font-weight: 750; }
+
+@media (max-width: 960px) {
+    .orvex-root .cap-customizer-layout { grid-template-columns: minmax(0, 1fr); }
+    .orvex-root .cap-preview-stage { min-height: 320px; }
+    .orvex-root .cap-customizer-head h1 { font-size: 1.9rem; }
+}
+
+/* Cotización de diseños personalizados */
+.orvex-root .cap-quantity {
+    width: 100%; min-height: 44px; padding: 10px 13px;
+    border: 1px solid var(--border-color); border-radius: 11px;
+    background: var(--input-bg); color: var(--input-text); font-size: .88rem;
+}
+.orvex-root .cap-quote-message { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: rgb(212 175 55 / 12%); color: var(--text-main); font-size: .75rem; line-height: 1.5; }
+.orvex-root .admin-quote-custom { display: grid; gap: 5px; margin-bottom: 14px; padding: 13px; border: 1px solid rgb(180 134 40 / 22%); border-radius: 12px; background: rgb(212 175 55 / 8%); }
+.orvex-root .admin-quote-custom strong { font-size: .85rem; }
+.orvex-root .admin-quote-custom > span:not(.admin-eyebrow) { color: var(--text-muted); font-size: .74rem; }
+.orvex-root .admin-quote-total { display: grid; gap: 5px; margin-top: 7px; color: var(--text-muted); font-size: .7rem; font-weight: 800; }
+.orvex-root .admin-quote-total input { max-width: 190px; min-height: 40px; padding: 8px 10px; border: 1px solid var(--border-color); border-radius: 9px; background: var(--input-bg); color: var(--input-text); }
+
+.orvex-root .gorra-viewer { position: relative; width: 100%; height: 420px; border-radius: 18px; overflow: hidden; }
+.orvex-root .gorra-viewer canvas { touch-action: none; }
+.orvex-root .gorra-loader { display: grid; place-items: center; gap: 10px; min-height: 420px; color: var(--text-muted); font-size: .8rem; font-weight: 700; letter-spacing: .01em; }
+.orvex-root .gorra-loader-ring { width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgb(212 175 55 / 22%); border-top-color: var(--gold, #c9a24a); animation: gorra-giro .9s linear infinite; }
+.orvex-root .gorra-loader-text { font-variant-numeric: tabular-nums; }
+.orvex-root .gorra-loader-bar { width: 148px; height: 4px; overflow: hidden; border-radius: 999px; background: rgb(212 175 55 / 16%); }
+.orvex-root .gorra-loader-fill { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #d4af37, #b8862f); transition: width .25s ease; }
+.orvex-root .gorra-loader-bar.is-indeterminate .gorra-loader-fill { width: 42%; animation: gorra-barra 1.2s ease-in-out infinite; }
+@keyframes gorra-barra { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+.orvex-root .gorra-viewer-hint { position: absolute; left: 50%; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid rgb(212 175 55 / 28%); border-radius: 999px; background: rgb(255 252 246 / 78%); color: var(--text-muted); font-size: .68rem; font-weight: 800; letter-spacing: .02em; transform: translateX(-50%); backdrop-filter: blur(6px); pointer-events: none; }
+@keyframes gorra-giro { to { transform: rotate(360deg); } }
+@media (max-width: 960px) { .orvex-root .gorra-viewer, .orvex-root .gorra-loader { height: 320px; min-height: 320px; } }
+
+/* ==========================================================================
+   ORVEX · Crea tu gorra — configurador 3D nivel SaaS (estudio + panel)
+   Paleta crema/dorado. Se aisla bajo .capx para no tocar estilos previos.
+   ========================================================================== */
+.orvex-root.light-theme {
+    --capx-bg: #fbf8f1;
+    --capx-surface: #fffdf8;
+    --capx-surface-2: #fcf6e8;
+    --capx-text: #1f2937;
+    --capx-muted: #75694f;
+    --capx-line: rgb(180 134 40 / 22%);
+    --capx-gold: #a77c00;
+    --capx-gold-strong: #8a6600;
+    --capx-glow: rgb(212 175 55 / 18%);
+    --capx-glass: rgb(255 253 248 / 78%);
+    --capx-shadow: 0 26px 70px -42px rgb(31 41 55 / 45%);
+}
+
+/* El configurador ocupa todo el ancho disponible (sin el limite de 1440px del catálogo). */
+.orvex-root:has(.capx) .orvex-main { width: 100%; max-width: none; padding-top: 12px; }
+.orvex-root .cap-customizer.capx { max-width: none; width: 100%; margin: 0; }
+.orvex-root .capx-layout { width: 100%; }
+
+.orvex-root .capx {
+    max-width: 1920px;
+    margin: 0 auto;
+    padding: clamp(14px, 1.6vw, 26px) clamp(12px, 1.8vw, 26px) 40px;
+    color: var(--capx-text);
+}
+.orvex-root .capx * { min-width: 0; }
+
+/* Cabecera */
+.orvex-root .capx-head { position: relative; display: grid; justify-items: center; gap: 7px; margin-bottom: 18px; text-align: center; }
+.orvex-root .capx-head-crumb { display: inline-flex; align-items: center; gap: 9px; color: var(--capx-muted); font-size: .68rem; font-weight: 800; }
+.orvex-root .capx-head-crumb button { border: 0; background: transparent; color: var(--capx-gold); font-size: .68rem; font-weight: 850; cursor: pointer; padding: 2px 0; }
+.orvex-root .capx-head-crumb button:hover { text-decoration: underline; }
+.orvex-root .capx-head-copy { display: grid; gap: 8px; max-width: 720px; }
+.orvex-root .capx-head .admin-eyebrow { color: var(--capx-gold); letter-spacing: .16em; font-size: .7rem; font-weight: 900; }
+.orvex-root .capx-head h1 { font-size: clamp(2rem, 3.6vw, 3.15rem); font-weight: 900; letter-spacing: -.05em; line-height: 1.05; }
+.orvex-root .capx-head h1 em { font-style: normal; color: var(--capx-gold); }
+.orvex-root .capx-head p { color: var(--capx-muted); font-size: .9rem; line-height: 1.55; }
+.orvex-root .capx-head-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 7px 13px; border: 1px solid var(--capx-line); border-radius: 999px;
+    background: var(--capx-glow); color: var(--capx-gold); font-size: .7rem; font-weight: 850;
+}
+.orvex-root .capx-head-badge svg { animation: capx-spark 2.6s ease-in-out infinite; }
+@keyframes capx-spark { 50% { transform: scale(1.22) rotate(12deg); } }
+
+/* Layout 60/40 */
+.orvex-root .capx-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(380px, 2fr); gap: clamp(14px, 1.4vw, 22px); align-items: start; }
+
+/* Visor */
+.orvex-root .capx-viewer {
+    display: grid; gap: 9px;
+    padding: clamp(10px, 1vw, 16px);
+    border: 1px solid var(--capx-line); border-radius: 22px;
+    background: var(--capx-surface); box-shadow: var(--capx-shadow);
+    position: sticky; top: 12px;
+}
+.orvex-root .capx-viewer-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px; }
+.orvex-root .capx-live { display: inline-flex; align-items: center; gap: 7px; font-size: .68rem; font-weight: 900; letter-spacing: .14em; color: var(--capx-gold); }
+.orvex-root .capx-live i { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgb(34 197 94 / 16%); animation: capx-pulse 2s ease-in-out infinite; }
+@keyframes capx-pulse { 50% { box-shadow: 0 0 0 8px rgb(34 197 94 / 4%); } }
+.orvex-root .capx-viewer-style { color: var(--capx-muted); font-size: .75rem; font-weight: 800; }
+
+.orvex-root .capx-canvas {
+    position: relative;
+    min-height: clamp(520px, calc(100vh - 250px), 1000px);
+    overflow: hidden; border: 1px solid var(--capx-line); border-radius: 20px;
+    background:
+        radial-gradient(circle at 50% 32%, var(--capx-glow) 0%, transparent 58%),
+        radial-gradient(circle at 50% 110%, rgb(180 134 40 / 12%) 0%, transparent 55%),
+        linear-gradient(160deg, var(--capx-surface-2), var(--capx-bg));
+}
+.orvex-root .capx-canvas::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background: radial-gradient(circle at 50% 42%, transparent 38%, rgb(31 41 55 / 5%) 100%);
+}
+.orvex-root .capx-canvas .cap3d-stage,
+.orvex-root .capx-canvas .gorra-viewer { position: absolute; inset: 0; width: 100%; height: 100%; }
+.orvex-root .capx-canvas .cap3d-stage canvas { touch-action: none; }
+.orvex-root .capx-loader { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; color: var(--capx-muted); font-size: .8rem; font-weight: 750; }
+
+/* Visor 2D de respaldo (sin WebGL) */
+.orvex-root .capx-fallback { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 4px; padding: 10px; }
+.orvex-root .capx-fallback svg { width: 100%; max-width: 680px; height: auto; filter: drop-shadow(0 20px 18px rgb(31 41 55 / 18%)); }
+.orvex-root .capx-fallback-note { color: var(--capx-muted); font-size: .64rem; font-weight: 750; letter-spacing: .02em; text-align: center; }
+
+/* Barra flotante de cámara (glassmorphism) */
+.orvex-root .capx-viewbar {
+    position: absolute; left: 50%; bottom: 52px; z-index: 3; transform: translateX(-50%);
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 4px;
+    width: max-content; max-width: calc(100% - 32px); padding: 7px;
+    border: 1px solid var(--capx-line); border-radius: 18px;
+    background: var(--capx-glass); box-shadow: 0 16px 44px -22px rgb(31 41 55 / 50%);
+    backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+.orvex-root .capx-viewbar button {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 11px; border: 0; border-radius: 12px;
+    background: transparent; color: var(--capx-muted); font-size: .72rem; font-weight: 800;
+    cursor: pointer; transition: background var(--motion-fast) ease, color var(--motion-fast) ease;
+}
+.orvex-root .capx-viewbar button:hover { background: var(--capx-glow); color: var(--capx-gold); }
+.orvex-root .capx-viewbar button:disabled { opacity: .38; cursor: not-allowed; }
+.orvex-root .capx-viewbar button:disabled:hover { background: transparent; color: var(--capx-muted); }
+
+/* ==========================================================================
+   ORVEX · Identidad y carrusel propios de cada tienda B2B
+   ========================================================================== */
+.orvex-root .store-branding-panel { display: grid; gap: 16px; margin: 4px 0 26px; }
+.orvex-root .store-branding-head { display: grid; gap: 5px; }
+.orvex-root .store-branding-head h2 { font-size: 1.35rem; font-weight: 900; letter-spacing: -.03em; }
+.orvex-root .store-branding-head p { color: var(--text-muted); font-size: .76rem; line-height: 1.5; }
+.orvex-root .store-branding-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px; }
+.orvex-root .store-branding-card {
+    display: grid; align-content: start; gap: 13px; padding: 18px;
+    border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 20%));
+    border-radius: 18px; background: var(--orvex-panel-bg, #fffdf8);
+}
+.orvex-root .store-branding-card h3 { display: flex; align-items: center; gap: 8px; font-size: .9rem; font-weight: 900; }
+.orvex-root .store-branding-card h3 svg { color: var(--orvex-gold); }
+.orvex-root .store-branding-logo { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px dashed var(--orvex-panel-line, rgb(180 134 40 / 25%)); border-radius: 13px; }
+.orvex-root .store-branding-logo img { max-width: 150px; max-height: 62px; object-fit: contain; }
+.orvex-root .store-branding-logo-empty { display: grid; place-items: center; width: 64px; height: 56px; border-radius: 10px; background: rgb(212 175 55 / 12%); color: var(--orvex-gold); }
+.orvex-root .store-branding-logo > div { display: grid; gap: 7px; }
+.orvex-root .store-branding-logo input[type='file'] { max-width: 230px; font-size: .68rem; color: var(--text-muted); }
+.orvex-root .store-branding-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.orvex-root .store-branding-fields label, .orvex-root .store-campaign-form label { display: grid; gap: 5px; color: var(--text-muted); font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+.orvex-root .store-branding-fields input, .orvex-root .store-branding-fields textarea,
+.orvex-root .store-campaign-form input, .orvex-root .store-campaign-form select {
+    width: 100%; min-height: 38px; padding: 8px 10px; border: 1px solid var(--border-color);
+    border-radius: 10px; background: var(--input-bg); color: var(--input-text); font-size: .76rem; text-transform: none; letter-spacing: 0;
+}
+.orvex-root .store-branding-fields textarea { resize: vertical; }
+.orvex-root .store-branding-wide { grid-column: 1 / -1; }
+.orvex-root .store-branding-color { display: flex; gap: 6px; }
+.orvex-root .store-branding-color input[type='color'] { flex: 0 0 44px; padding: 2px; cursor: pointer; }
+.orvex-root .store-campaign-form { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.orvex-root .store-campaign-form button { grid-column: 1 / -1; }
+.orvex-root .store-campaign-list { display: grid; gap: 7px; margin: 4px 0 0; padding: 0; list-style: none; }
+.orvex-root .store-campaign-list li { display: flex; align-items: center; gap: 9px; padding: 7px; border: 1px solid var(--border-color); border-radius: 11px; }
+.orvex-root .store-campaign-list img { width: 62px; height: 38px; border-radius: 7px; object-fit: cover; }
+.orvex-root .store-campaign-list div { display: grid; flex: 1; gap: 2px; }
+.orvex-root .store-campaign-list strong { font-size: .74rem; }
+.orvex-root .store-campaign-list small { color: var(--text-muted); font-size: .62rem; }
+.orvex-root .store-campaign-list button { padding: 5px 8px; border: 1px solid var(--border-color); border-radius: 8px; background: transparent; color: var(--text-main); font-size: .66rem; font-weight: 800; cursor: pointer; }
+.orvex-root .store-campaign-list button:hover { border-color: var(--orvex-gold); color: var(--orvex-gold); }
+.orvex-root .store-campaign-empty, .orvex-root .store-campaign-empty-img { color: var(--text-muted); font-size: .7rem; }
+.orvex-root .store-campaign-empty-img { display: grid; place-items: center; width: 62px; height: 38px; border-radius: 7px; background: rgb(212 175 55 / 10%); font-size: .55rem; }
+@media (max-width: 1100px) { .orvex-root .store-branding-grid { grid-template-columns: 1fr; } }
+@media (max-width: 620px) { .orvex-root .store-branding-fields, .orvex-root .store-campaign-form { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   ORVEX · Carrito profesional (cabecera + lista scrolleable + checkout fijo)
+   ========================================================================== */
+.orvex-root .cart-drawer-panel {
+    display: flex !important;
+    flex-direction: column;
+    width: min(480px, 100vw) !important;
+    max-width: 480px !important;
+    height: 100% !important;
+    min-height: 0;
+    padding: 0 !important;
+    overflow: hidden;
+    background: var(--orvex-panel-bg, #fffdf8) !important;
+    border-left: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 22%)) !important;
+    box-shadow: -24px 0 70px -30px rgb(31 41 55 / 55%);
+}
+.orvex-root .cart-drawer-panel.is-dark { background: var(--orvex-panel-bg, #2a261f) !important; }
+
+.orvex-root .cart-drawer-heading {
+    flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 20px 22px 16px !important;
+    border-bottom: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 22%)) !important;
+    background: linear-gradient(180deg, rgb(212 175 55 / 12%), transparent);
+}
+.orvex-root .cart-drawer-title-wrap { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.orvex-root .cart-drawer-icon { display: grid; place-items: center; flex: 0 0 38px; width: 38px; height: 38px; border-radius: 12px; background: var(--orvex-panel-glow, rgb(212 175 55 / 18%)); color: var(--orvex-gold); }
+.orvex-root .cart-drawer-heading h3 { margin: 0; color: var(--orvex-panel-gold, #a77c00); font-size: 1.02rem !important; font-weight: 900; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.orvex-root .cart-drawer-heading small { display: block; margin-top: 2px; color: var(--capx-muted, var(--text-muted)); font-size: .66rem; font-weight: 750; }
+.orvex-root .cart-drawer-close { display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 22%)) !important; border-radius: 10px; background: transparent; color: var(--capx-text, var(--text-main)); cursor: pointer; transition: all var(--motion-fast) ease; }
+.orvex-root .cart-drawer-close:hover { background: var(--orvex-panel-glow); color: var(--orvex-gold); }
+
+.orvex-root .cart-drawer-items {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px 16px 16px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--orvex-panel-line) transparent;
+}
+.orvex-root .cart-drawer-items::-webkit-scrollbar { width: 7px; }
+.orvex-root .cart-drawer-items::-webkit-scrollbar-thumb { border-radius: 999px; background: var(--orvex-panel-line); }
+
+.orvex-root .cart-item {
+    position: relative; display: flex; align-items: center; gap: 11px;
+    margin: 9px 0 !important; padding: 10px !important;
+    border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 20%)) !important;
+    border-radius: 14px; background: var(--capx-surface, var(--bg-card));
+    transition: border-color var(--motion-fast) ease, transform var(--motion-fast) ease;
+}
+.orvex-root .cart-item:hover { border-color: var(--orvex-gold); transform: translateX(-2px); }
+.orvex-root .cart-item-thumb { display: grid; place-items: center; flex: 0 0 54px; width: 54px; height: 54px; overflow: hidden; border-radius: 11px; background: var(--orvex-panel-glow, rgb(212 175 55 / 12%)); color: var(--orvex-gold); }
+.orvex-root .cart-item-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.orvex-root .cart-item-info { flex: 1; min-width: 0; }
+.orvex-root .cart-item-info h4 { margin: 0 0 3px; color: var(--capx-text, var(--text-main)); font-size: .79rem; font-weight: 850; line-height: 1.25; }
+.orvex-root .cart-item-price { margin: 0 0 6px; color: var(--orvex-panel-gold, #a77c00); font-size: .75rem; font-weight: 850; }
+.orvex-root .cart-item-price small { display: block; color: var(--capx-muted, var(--text-muted)); font-size: .62rem; font-weight: 650; }
+.orvex-root .cart-item-qty { display: inline-flex; align-items: center; gap: 4px; padding: 2px; border: 1px solid var(--orvex-panel-line); border-radius: 9px; }
+.orvex-root .cart-item-qty button { display: grid; place-items: center; width: 22px; height: 22px; border: 0; border-radius: 6px; background: var(--orvex-panel-glow); color: var(--orvex-gold); cursor: pointer; }
+.orvex-root .cart-item-qty button:hover { background: var(--orvex-gold); color: #1a1302; }
+.orvex-root .cart-item-qty span { min-width: 20px; text-align: center; font-size: .73rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.orvex-root .cart-item-remove { align-self: flex-start; display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 8px; background: transparent; color: var(--capx-muted, var(--text-muted)); cursor: pointer; }
+.orvex-root .cart-item-remove:hover { background: rgb(239 68 68 / 12%); color: #b91c1c; }
+
+.orvex-root .cart-drawer-footer { flex: 0 0 auto; max-height: 58%; overflow-y: auto; padding: 14px 16px 18px; border-top: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 22%)); background: var(--capx-glass, var(--bg-card)); backdrop-filter: blur(14px); }
+.orvex-root .cart-summary-card { display: grid; gap: 11px; padding: 14px; border: 1px solid var(--orvex-panel-line); border-radius: 15px; background: var(--capx-surface, var(--bg-box)); }
+.orvex-root .cart-subtotal-row { display: flex !important; align-items: center; justify-content: space-between; padding-bottom: 9px !important; border-bottom: 1px dashed var(--orvex-panel-line) !important; color: var(--capx-text, var(--text-main)); font-size: .84rem; }
+.orvex-root .cart-subtotal-row strong:last-child { color: var(--orvex-panel-gold, #a77c00); font-size: 1rem; }
+.orvex-root .cart-breakdown { display: grid; gap: 7px; }
+.orvex-root .cart-breakdown > div { display: flex; justify-content: space-between; gap: 8px; color: var(--capx-muted, var(--text-muted)); font-size: .73rem; }
+.orvex-root .cart-breakdown > div strong { color: var(--capx-text, var(--text-main)); }
+.orvex-root .cart-breakdown .cart-total-row { margin-top: 4px; padding-top: 9px; border-top: 1px solid var(--orvex-panel-line); color: var(--capx-text); font-size: .88rem; font-weight: 900; }
+.orvex-root .cart-breakdown .cart-total-row strong { color: var(--orvex-gold); font-size: 1.05rem; }
+
+.orvex-root .cart-submit-order { display: flex !important; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 46px !important; border: 0 !important; border-radius: 12px !important; background: linear-gradient(135deg, #f4c451, #d4af37) !important; color: #1a1302 !important; font-size: .8rem !important; font-weight: 900 !important; cursor: pointer; box-shadow: 0 10px 24px -12px rgb(212 175 55 / 80%); }
+.orvex-root .cart-submit-order:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+.orvex-root .cart-submit-order:disabled { opacity: .5; cursor: not-allowed; filter: grayscale(.4); }
+.orvex-root .cart-quote-order, .orvex-root .cart-save-list { width: 100%; min-height: 38px; border: 1px solid var(--orvex-panel-line); border-radius: 11px; background: transparent; color: var(--orvex-panel-gold, #a77c00); font-size: .72rem; font-weight: 850; cursor: pointer; }
+.orvex-root .cart-quote-order:hover:not(:disabled), .orvex-root .cart-save-list:hover:not(:disabled) { background: var(--orvex-panel-glow); }
+.orvex-root .cart-order-disclaimer, .orvex-root .cart-order-message { display: flex; align-items: center; gap: 6px; margin: 0 !important; color: var(--capx-muted, var(--text-muted)) !important; font-size: .63rem !important; line-height: 1.45 !important; }
+.orvex-root .cart-login-callout { display: flex; align-items: flex-start; gap: 9px; padding: 11px; border: 1px solid var(--orvex-panel-line); border-radius: 12px; background: var(--orvex-panel-glow); color: var(--orvex-gold); }
+.orvex-root .cart-login-callout > svg { flex: 0 0 auto; margin-top: 1px; }
+.orvex-root .cart-login-callout div { display: grid; gap: 2px; }
+.orvex-root .cart-login-callout strong { color: var(--capx-text, var(--text-main)); font-size: .73rem; }
+.orvex-root .cart-login-callout span { color: var(--capx-muted, var(--text-muted)); font-size: .64rem; line-height: 1.4; }
+.orvex-root .cart-credit-option { display: flex; align-items: flex-start; gap: 9px; padding: 10px; border: 1px dashed var(--orvex-panel-line); border-radius: 12px; background: var(--orvex-panel-glow); cursor: pointer; }
+.orvex-root .cart-credit-option input { margin-top: 2px; accent-color: var(--orvex-gold); flex: 0 0 auto; }
+.orvex-root .cart-credit-option span { display: grid; gap: 2px; }
+.orvex-root .cart-credit-option strong { color: var(--capx-text, var(--text-main)); font-size: .71rem; }
+.orvex-root .cart-credit-option small { color: var(--capx-muted, var(--text-muted)); font-size: .62rem; line-height: 1.4; }
+@media (max-width: 520px) { .orvex-root .cart-drawer-panel { width: 100vw !important; max-width: 100vw !important; } }
+
+/* ==========================================================================
+   ORVEX · Seguimiento público del pedido B2C (hasta la puerta)
+   ========================================================================== */
+.orvex-root .b2c-tracking-overlay { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; padding: 18px; background: rgb(20 16 8 / 68%); backdrop-filter: blur(5px); }
+.orvex-root .b2c-tracking-panel { display: grid; gap: 15px; width: min(620px, 100%); max-height: min(860px, 92vh); overflow-y: auto; padding: 22px; border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 22%)); border-radius: 22px; background: var(--orvex-panel-bg, #fffdf8); box-shadow: 0 30px 80px -40px rgb(0 0 0 / 60%); }
+.orvex-root .b2c-tracking-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.orvex-root .b2c-tracking-head > div { display: grid; gap: 3px; }
+.orvex-root .b2c-tracking-head h2 { font-size: 1.25rem; font-weight: 900; letter-spacing: -.03em; color: var(--capx-text, var(--text-main)); }
+.orvex-root .b2c-tracking-head p { color: var(--capx-muted, var(--text-muted)); font-size: .72rem; }
+.orvex-root .b2c-tracking-head p strong { color: var(--orvex-gold); }
+.orvex-root .b2c-tracking-head button { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--orvex-panel-line); border-radius: 10px; background: transparent; color: var(--capx-text); cursor: pointer; }
+.orvex-root .b2c-tracking-steps { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.orvex-root .b2c-tracking-steps li { display: flex; align-items: flex-start; gap: 11px; padding: 10px 12px; border: 1px solid var(--orvex-panel-line); border-radius: 13px; background: var(--capx-surface, var(--bg-card)); opacity: .55; transition: all var(--motion-standard) ease; }
+.orvex-root .b2c-tracking-steps li.is-done { opacity: 1; border-color: var(--orvex-gold); background: var(--orvex-panel-glow, rgb(212 175 55 / 12%)); }
+.orvex-root .b2c-tracking-step-icon { display: grid; place-items: center; flex: 0 0 32px; width: 32px; height: 32px; border-radius: 10px; background: var(--orvex-panel-glow); color: var(--orvex-gold); }
+.orvex-root .b2c-tracking-steps li > div { display: grid; gap: 1px; }
+.orvex-root .b2c-tracking-steps strong { font-size: .76rem; font-weight: 900; color: var(--capx-text, var(--text-main)); }
+.orvex-root .b2c-tracking-steps p { margin: 0; color: var(--capx-muted, var(--text-muted)); font-size: .67rem; line-height: 1.4; }
+.orvex-root .b2c-tracking-steps small { color: var(--orvex-gold); font-size: .62rem; font-weight: 750; }
+.orvex-root .b2c-tracking-note { margin: 0; color: var(--capx-muted, var(--text-muted)); font-size: .67rem; line-height: 1.5; text-align: center; }
+.orvex-root .b2c-tracking-loading { padding: 40px 0; color: var(--capx-muted); font-size: .78rem; text-align: center; }
+.orvex-root .store-order-confirmation .receipt-action-button { display: inline-flex; align-items: center; gap: 8px; }
+
+/* Checkout B2B: acuerdo de surtido sin pago */
+.orvex-root .checkout-credit-banner { display: flex; align-items: flex-start; gap: 10px; padding: 13px; border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 22%)); border-radius: 13px; background: var(--orvex-panel-glow, rgb(212 175 55 / 12%)); color: var(--orvex-gold); }
+.orvex-root .checkout-credit-banner > svg { flex: 0 0 auto; margin-top: 1px; }
+.orvex-root .checkout-credit-banner div { display: grid; gap: 3px; }
+.orvex-root .checkout-credit-banner strong { color: var(--text-main); font-size: .8rem; }
+.orvex-root .checkout-credit-banner span { color: var(--text-muted); font-size: .7rem; line-height: 1.5; }
+.orvex-root .checkout-optional-payment { margin-top: 10px; border: 1px dashed var(--orvex-panel-line); border-radius: 11px; padding: 9px 11px; }
+.orvex-root .checkout-optional-payment summary { color: var(--orvex-gold); font-size: .7rem; font-weight: 800; cursor: pointer; }
+.orvex-root .checkout-optional-payment[open] summary { margin-bottom: 9px; }
+.orvex-root .checkout-optional-payment .store-payment-options { margin: 0; }
+
+/* Barra de acciones por rol en el header (Comprar a ORVEX / Mi Cuenta B2B) */
+.orvex-root .header-role-actions {
+    display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px;
+    padding: 8px 14px; margin-top: 8px;
+    border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 20%));
+    border-radius: 14px;
+    background: var(--orvex-panel-bg, #fffdf8);
+    box-shadow: 0 10px 26px -22px rgb(31 41 55 / 45%);
+}
+.orvex-root .header-role-actions .role-nav-btn,
+.orvex-root .header-role-actions > a.role-nav-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    min-height: 34px; padding: 7px 12px;
+    border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 22%)) !important;
+    border-radius: 10px !important;
+    background: var(--orvex-panel-glow, rgb(212 175 55 / 12%)) !important;
+    color: var(--orvex-panel-gold, #a77c00) !important;
+    font-size: .71rem !important; font-weight: 850 !important;
+    white-space: nowrap; cursor: pointer;
+    transition: transform var(--motion-fast) ease, background var(--motion-fast) ease, border-color var(--motion-fast) ease;
+}
+.orvex-root .nav-role-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 38px; padding: 7px 11px;
+    border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 22%));
+    border-radius: 10px; background: var(--orvex-panel-glow, rgb(212 175 55 / 12%));
+    color: var(--orvex-panel-gold, #a77c00); font-size: .72rem; font-weight: 850;
+    white-space: nowrap; cursor: pointer; transition: all var(--motion-fast) ease;
+}
+.orvex-root .nav-role-chip:hover { background: var(--orvex-gold); color: #1a1302; border-color: var(--orvex-gold); }
+.orvex-root .nav-back-dashboard { background: transparent !important; border-color: var(--orvex-panel-line) !important; color: var(--text-muted) !important; }
+.orvex-root .nav-back-dashboard:hover { background: var(--orvex-panel-glow) !important; color: var(--orvex-gold) !important; }
+.orvex-root .cart-credit-banner-compact { display: grid; gap: 3px; padding: 12px; border: 1px dashed var(--orvex-gold); border-radius: 12px; background: var(--orvex-panel-glow); }
+.orvex-root .cart-credit-banner-compact strong { color: var(--capx-text, var(--text-main)); font-size: .74rem; }
+.orvex-root .cart-credit-banner-compact small { color: var(--capx-muted, var(--text-muted)); font-size: .64rem; line-height: 1.5; }
+
+/* ==========================================================================
+   ORVEX · Panel profesional de pedidos B2B
+   ========================================================================== */
+.orvex-root .customer-orders-panel { display: grid; gap: 15px; }
+.orvex-root .customer-orders-panel-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.orvex-root .customer-orders-panel-head > div:first-child { display: grid; gap: 4px; }
+.orvex-root .customer-orders-panel-head h2 { font-size: 1.3rem; font-weight: 900; letter-spacing: -.03em; }
+.orvex-root .customer-orders-panel-head p { color: var(--text-muted); font-size: .74rem; }
+.orvex-root .customer-orders-counters { display: flex; flex-wrap: wrap; gap: 7px; }
+.orvex-root .customer-orders-counters span { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid var(--border-color); border-radius: 999px; background: var(--bg-box); color: var(--text-muted); font-size: .68rem; font-weight: 800; }
+.orvex-root .customer-orders-counters .is-active { border-color: rgb(22 163 74 / 35%); background: rgb(22 163 74 / 10%); color: #15803d; }
+.orvex-root .customer-orders-counters .is-pending { border-color: var(--orvex-panel-line); background: var(--orvex-panel-glow); color: var(--orvex-gold); }
+.orvex-root .customer-orders-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.orvex-root .customer-orders-tabs { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-box); }
+.orvex-root .customer-orders-tabs button { padding: 7px 12px; border: 0; border-radius: 9px; background: transparent; color: var(--text-muted); font-size: .71rem; font-weight: 800; cursor: pointer; }
+.orvex-root .customer-orders-tabs button.activo { background: var(--orvex-gold); color: #1a1302; }
+.orvex-root .customer-orders-search { display: flex; align-items: center; gap: 8px; min-width: 260px; padding: 8px 11px; border: 1px solid var(--border-color); border-radius: 11px; background: var(--bg-box); color: var(--text-muted); }
+.orvex-root .customer-orders-search input { width: 100%; border: 0; background: transparent; color: var(--input-text); font-size: .75rem; outline: none; }
+.orvex-root .customer-orders-table-wrap { overflow-x: auto; border: 1px solid var(--border-color); border-radius: 16px; background: var(--bg-card); }
+.orvex-root .customer-orders-table { width: 100%; border-collapse: collapse; min-width: 820px; }
+.orvex-root .customer-orders-table th { padding: 11px 13px; border-bottom: 1px solid var(--border-color); background: var(--bg-box); color: var(--text-muted); font-size: .63rem; font-weight: 850; text-transform: uppercase; letter-spacing: .07em; text-align: left; white-space: nowrap; }
+.orvex-root .customer-orders-table td { padding: 12px 13px; border-bottom: 1px solid var(--border-color); vertical-align: top; font-size: .74rem; }
+.orvex-root .customer-orders-table tbody tr:last-child td { border-bottom: 0; }
+.orvex-root .customer-orders-table tbody tr:hover { background: rgb(212 175 55 / 6%); }
+.orvex-root .customer-orders-table td > strong { display: block; color: var(--text-main); font-size: .78rem; }
+.orvex-root .customer-orders-table td > small { display: block; margin-top: 2px; color: var(--text-muted); font-size: .64rem; }
+.orvex-root .customer-orders-items { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.orvex-root .customer-orders-items li { display: flex; align-items: flex-start; gap: 8px; }
+.orvex-root .customer-order-thumb { display: grid; place-items: center; flex: 0 0 38px; width: 38px; height: 38px; overflow: hidden; border-radius: 9px; background: var(--orvex-panel-glow); color: var(--orvex-gold); }
+.orvex-root .customer-order-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.orvex-root .customer-order-product { display: grid; gap: 1px; }
+.orvex-root .customer-order-product strong { font-size: .72rem; }
+.orvex-root .customer-order-product small { color: var(--text-muted); font-size: .62rem; }
+.orvex-root .customer-order-specs { margin-top: 3px; }
+.orvex-root .customer-order-specs summary { display: inline-flex; align-items: center; gap: 3px; color: var(--orvex-gold); font-size: .61rem; font-weight: 800; cursor: pointer; }
+.orvex-root .customer-order-specs dl { display: grid; gap: 3px; margin: 5px 0 0; padding: 7px; border: 1px solid var(--border-color); border-radius: 8px; }
+.orvex-root .customer-order-specs dl div { display: flex; justify-content: space-between; gap: 8px; font-size: .6rem; }
+.orvex-root .customer-order-specs dt { color: var(--text-muted); }
+.orvex-root .customer-order-specs dd { margin: 0; color: var(--text-main); font-weight: 750; }
+.orvex-root .customer-order-eta { color: var(--orvex-gold); }
+.orvex-root .customer-order-total { color: var(--orvex-panel-gold); font-size: .82rem; white-space: nowrap; }
+.orvex-root .customer-order-actions { display: grid; gap: 5px; }
+.orvex-root .customer-order-actions button { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 5px 9px; border: 1px solid var(--border-color); border-radius: 8px; background: transparent; color: var(--text-main); font-size: .65rem; font-weight: 800; white-space: nowrap; cursor: pointer; }
+.orvex-root .customer-order-actions button:hover { border-color: var(--orvex-gold); color: var(--orvex-gold); background: var(--orvex-panel-glow); }
+@media (max-width: 900px) { .orvex-root .customer-orders-search { min-width: 100%; } }
+
+/* ==========================================================================
+   ORVEX · Portada vacía de la tienda B2B (la llena su dueño)
+   ========================================================================== */
+.orvex-root .empty-store-hero {
+    position: relative; display: grid; justify-items: center; align-content: center; gap: 10px;
+    min-height: 340px; padding: 46px 24px; overflow: hidden; text-align: center;
+    border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 20%)); border-radius: 20px;
+    background: var(--orvex-panel-bg, #fffdf8);
+}
+.orvex-root .empty-store-hero-glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 30%, var(--orvex-panel-glow, rgb(212 175 55 / 18%)), transparent 60%); }
+.orvex-root .empty-store-hero-brand { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border: 1px solid var(--orvex-panel-line); border-radius: 999px; background: var(--orvex-panel-glow); color: var(--orvex-panel-gold); font-size: .67rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+.orvex-root .empty-store-hero h1 { position: relative; margin: 0; font-size: clamp(1.9rem, 3.4vw, 3rem); font-weight: 900; letter-spacing: -.045em; color: var(--capx-text, var(--text-main)); }
+.orvex-root .empty-store-hero p { position: relative; max-width: 620px; margin: 0; color: var(--text-muted); font-size: .9rem; line-height: 1.55; }
+.orvex-root .empty-store-hero-note { position: relative; display: inline-flex; align-items: center; gap: 7px; margin-top: 8px; padding: 8px 13px; border: 1px dashed var(--orvex-gold); border-radius: 999px; color: var(--orvex-gold); font-size: .72rem; font-weight: 850; }
+
+/* ==========================================================================
+   ORVEX · Cuenta del cliente ordinario (perfil + compras)
+   ========================================================================== */
+.orvex-root .ordinary-customer-page { display: grid; gap: 18px; }
+.orvex-root .ordinary-customer-stat { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--border-color); border-radius: 999px; background: var(--bg-box); color: var(--text-muted); font-size: .67rem; font-weight: 800; }
+.orvex-root .ordinary-customer-grid { display: grid; grid-template-columns: minmax(320px, 1fr) minmax(0, 1.7fr); gap: 18px; align-items: start; }
+.orvex-root .customer-profile-panel { display: grid; gap: 14px; padding: 20px; border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 20%)); border-radius: 18px; background: var(--orvex-panel-bg, #fffdf8); }
+.orvex-root .customer-profile-panel header { display: grid; gap: 4px; }
+.orvex-root .customer-profile-panel h2 { font-size: 1.2rem; font-weight: 900; letter-spacing: -.03em; }
+.orvex-root .customer-profile-panel header p { color: var(--text-muted); font-size: .72rem; }
+.orvex-root .customer-profile-photo { display: flex; align-items: center; gap: 13px; }
+.orvex-root .customer-profile-avatar { display: grid; place-items: center; width: 68px; height: 68px; overflow: hidden; border: 1px solid var(--orvex-panel-line); border-radius: 50%; background: var(--orvex-panel-glow); color: var(--orvex-gold); }
+.orvex-root .customer-profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.orvex-root .customer-profile-photo label { display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px; border: 1px solid var(--orvex-panel-line); border-radius: 10px; color: var(--orvex-gold); font-size: .72rem; font-weight: 850; cursor: pointer; }
+.orvex-root .customer-profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.orvex-root .customer-profile-grid label { display: grid; gap: 4px; color: var(--text-muted); font-size: .65rem; font-weight: 850; text-transform: uppercase; letter-spacing: .05em; }
+.orvex-root .customer-profile-grid input { min-height: 38px; padding: 8px 10px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--input-bg); color: var(--input-text); font-size: .76rem; text-transform: none; letter-spacing: 0; }
+.orvex-root .customer-profile-wide { grid-column: 1 / -1; }
+.orvex-root .customer-profile-hint { display: flex; align-items: center; gap: 7px; margin: 0; color: var(--text-muted); font-size: .66rem; }
+.orvex-root .customer-profile-hint svg { color: var(--orvex-gold); flex: 0 0 auto; }
+
+/* ==========================================================================
+   ORVEX · Cartera B2B (cupo, deuda, abonos)
+   ========================================================================== */
+.orvex-root .credit-panel, .orvex-root .admin-credit-panel { display: grid; gap: 14px; padding: 20px; border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 20%)); border-radius: 18px; background: var(--orvex-panel-bg, #fffdf8); }
+.orvex-root .credit-panel header, .orvex-root .admin-panel-header { display: grid; gap: 4px; }
+.orvex-root .credit-panel h2, .orvex-root .admin-panel-header h2 { font-size: 1.2rem; font-weight: 900; letter-spacing: -.03em; }
+.orvex-root .credit-panel header p, .orvex-root .admin-panel-header p { color: var(--text-muted); font-size: .7rem; }
+.orvex-root .credit-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.orvex-root .credit-cards article { display: grid; gap: 3px; padding: 13px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-box); }
+.orvex-root .credit-cards small { color: var(--text-muted); font-size: .65rem; font-weight: 800; text-transform: uppercase; }
+.orvex-root .credit-cards strong { color: var(--orvex-panel-gold); font-size: 1rem; }
+.orvex-root .credit-cards .is-debt strong { color: #b91c1c; }
+.orvex-root .credit-cards .is-available strong { color: #15803d; }
+.orvex-root .credit-progress { height: 9px; overflow: hidden; border-radius: 999px; background: var(--bg-box); }
+.orvex-root .credit-progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #d4af37, #b91c1c); }
+.orvex-root .credit-progress-label { color: var(--text-muted); font-size: .62rem; }
+.orvex-root .credit-table-wrap, .orvex-root .admin-credit-table-wrap { overflow-x: auto; border: 1px solid var(--border-color); border-radius: 12px; }
+.orvex-root .credit-table, .orvex-root .admin-credit-table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: .72rem; }
+.orvex-root .credit-table th, .orvex-root .admin-credit-table th { padding: 9px 11px; background: var(--bg-box); color: var(--text-muted); font-size: .62rem; text-transform: uppercase; text-align: left; }
+.orvex-root .credit-table td, .orvex-root .admin-credit-table td { padding: 9px 11px; border-top: 1px solid var(--border-color); }
+.orvex-root .credit-table td strong, .orvex-root .admin-credit-table td strong { display: block; }
+.orvex-root .credit-table td small, .orvex-root .admin-credit-table td small { color: var(--text-muted); font-size: .62rem; }
+.orvex-root .credit-tipo { padding: 3px 7px; border-radius: 999px; background: var(--bg-box); font-size: .62rem; font-weight: 800; }
+.orvex-root .credit-tipo.payment { color: #15803d; }
+.orvex-root .credit-tipo.reversal { color: var(--orvex-gold); }
+.orvex-root .credit-table .is-positive, .orvex-root .admin-credit-table .is-available { color: #15803d; }
+.orvex-root .admin-credit-table .is-debt { color: #b91c1c; }
+.orvex-root .admin-credit-table td form { display: flex; gap: 5px; }
+.orvex-root .admin-credit-table input { width: 100px; min-height: 32px; padding: 5px 7px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--input-bg); color: var(--input-text); font-size: .7rem; }
+.orvex-root .admin-credit-table button { display: grid; place-items: center; width: 32px; border: 1px solid var(--orvex-panel-line); border-radius: 8px; background: var(--orvex-panel-glow); color: var(--orvex-gold); cursor: pointer; }
+.orvex-root .admin-credit-count { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--border-color); border-radius: 999px; color: var(--text-muted); font-size: .67rem; font-weight: 800; }
+@media (max-width: 620px) { .orvex-root .credit-cards { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) { .orvex-root .ordinary-customer-grid { grid-template-columns: 1fr; } }
+@media (max-width: 620px) { .orvex-root .customer-profile-grid { grid-template-columns: 1fr; } }
+.orvex-root .ordinary-customer-column { display: grid; gap: 18px; align-content: start; }
+.orvex-root .saved-cards-panel { display: grid; gap: 12px; padding: 20px; border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 20%)); border-radius: 18px; background: var(--orvex-panel-bg, #fffdf8); }
+.orvex-root .saved-cards-panel header { display: grid; gap: 4px; }
+.orvex-root .saved-cards-panel h2 { font-size: 1.1rem; font-weight: 900; letter-spacing: -.03em; }
+.orvex-root .saved-cards-panel header p { color: var(--text-muted); font-size: .69rem; line-height: 1.4; }
+.orvex-root .saved-cards-list { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.orvex-root .saved-cards-list li { display: flex; align-items: center; gap: 10px; padding: 9px; border: 1px solid var(--border-color); border-radius: 11px; }
+.orvex-root .saved-card-icon { display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; border-radius: 9px; background: var(--orvex-panel-glow); color: var(--orvex-gold); }
+.orvex-root .saved-card-info { display: grid; flex: 1; gap: 2px; }
+.orvex-root .saved-card-info strong { font-size: .73rem; }
+.orvex-root .saved-card-info small { color: var(--text-muted); font-size: .63rem; }
+.orvex-root .saved-cards-list button { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--border-color); border-radius: 8px; background: transparent; color: var(--text-muted); cursor: pointer; }
+.orvex-root .saved-cards-list button:hover { color: #b91c1c; border-color: rgb(239 68 68 / 40%); }
+.orvex-root .saved-cards-empty { margin: 0; color: var(--text-muted); font-size: .7rem; }
+.orvex-root .saved-cards-form { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; padding-top: 10px; border-top: 1px dashed var(--orvex-panel-line); }
+.orvex-root .saved-cards-form label { display: grid; gap: 4px; color: var(--text-muted); font-size: .63rem; font-weight: 850; text-transform: uppercase; }
+.orvex-root .saved-cards-form input, .orvex-root .saved-cards-form select { min-height: 36px; padding: 7px 9px; border: 1px solid var(--border-color); border-radius: 9px; background: var(--input-bg); color: var(--input-text); font-size: .73rem; text-transform: none; }
+.orvex-root .saved-cards-expiry { display: flex; gap: 6px; }
+.orvex-root .saved-cards-form button { grid-column: 1 / -1; }
+@media (max-width: 620px) { .orvex-root .saved-cards-form { grid-template-columns: 1fr; } }
+
+/* Franja de confianza bajo el menú */
+.orvex-root .orvex-trust-strip { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px 22px; padding: 9px 14px; border-bottom: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 20%)); background: var(--orvex-panel-glow, rgb(212 175 55 / 12%)); color: var(--orvex-panel-gold, #a77c00); }
+.orvex-root .orvex-trust-strip span { display: inline-flex; align-items: center; gap: 6px; font-size: .68rem; font-weight: 850; white-space: nowrap; }
+.orvex-root .orvex-trust-strip svg { flex: 0 0 auto; }
+.orvex-root .orvex-trust-strip .is-store { padding: 3px 9px; border: 1px solid var(--orvex-panel-line); border-radius: 999px; background: var(--capx-surface, var(--bg-card)); }
+@media (max-width: 620px) { .orvex-root .orvex-trust-strip { justify-content: flex-start; gap: 8px 14px; } .orvex-root .orvex-trust-strip span { font-size: .6rem; } }
+.orvex-root .header-role-actions .role-nav-btn:hover,
+.orvex-root .header-role-actions > a.role-nav-btn:hover {
+    background: var(--orvex-gold) !important; color: #1a1302 !important;
+    border-color: var(--orvex-gold) !important; transform: translateY(-1px);
+    text-decoration: none;
+}
+.orvex-root .capx-viewbar button.activo { background: var(--capx-gold); color: #1a1302; }
+.orvex-root .capx-viewbar-sep { align-self: stretch; width: 1px; margin: 4px 2px; background: var(--capx-line); }
+.orvex-root .capx-viewer-tip { text-align: center; color: var(--capx-muted); font-size: .68rem; font-weight: 650; }
+
+/* Pista contextual del trucker (malla perforada) */
+.orvex-root .capx-trucker-tip {
+    display: flex; align-items: center; gap: 10px;
+    margin: 2px 4px 0; padding: 9px 11px;
+    border: 1px solid var(--capx-line); border-radius: 13px;
+    background: var(--capx-glow); color: var(--capx-text);
+    animation: capx-tip-in .35s ease both;
+}
+@keyframes capx-tip-in { from { opacity: 0; transform: translateY(6px); } }
+.orvex-root .capx-trucker-dots { display: grid; grid-template-columns: repeat(3, 4px); gap: 3px; flex: 0 0 auto; }
+.orvex-root .capx-trucker-dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--capx-gold); opacity: .85; }
+.orvex-root .capx-trucker-tip > span:nth-child(2) { display: grid; flex: 1; gap: 1px; }
+.orvex-root .capx-trucker-tip strong { font-size: .7rem; font-weight: 900; }
+.orvex-root .capx-trucker-tip small { color: var(--capx-muted); font-size: .62rem; line-height: 1.35; }
+.orvex-root .capx-trucker-tip button {
+    flex: 0 0 auto; padding: 6px 9px; border: 1px solid var(--capx-gold);
+    border-radius: 9px; background: var(--capx-gold); color: #1a1302;
+    font-size: .64rem; font-weight: 900; cursor: pointer;
+}
+.orvex-root .capx-trucker-tip button:hover { filter: brightness(1.08); }
+.orvex-root .capx-trucker-tip .capx-trucker-close {
+    padding: 2px 6px; border: 0; background: transparent;
+    color: var(--capx-muted); font-size: 1rem; line-height: 1;
+}
+.orvex-root .capx-trucker-tip .capx-trucker-close:hover { background: transparent; color: var(--capx-text); filter: none; }
+
+/* Panel lateral */
+.orvex-root .capx-panel {
+    display: flex; flex-direction: column;
+    border: 1px solid var(--capx-line); border-radius: 26px;
+    background: var(--capx-surface); box-shadow: var(--capx-shadow);
+    overflow: hidden; min-height: clamp(700px, 86vh, 1020px);
+    max-height: calc(100vh - 36px);
+}
+.orvex-root .capx-panel-scroll { flex: 1; overflow-y: auto; padding: clamp(16px, 1.8vw, 24px); display: grid; gap: 26px; scrollbar-width: thin; scrollbar-color: var(--capx-line) transparent; }
+.orvex-root .capx-panel-scroll::-webkit-scrollbar { width: 7px; }
+.orvex-root .capx-panel-scroll::-webkit-scrollbar-thumb { border-radius: 999px; background: var(--capx-line); }
+.orvex-root .capx-block { display: grid; gap: 14px; }
+.orvex-root .capx-block-head { display: flex; align-items: center; gap: 11px; }
+.orvex-root .capx-step { display: grid; place-items: center; flex: 0 0 auto; width: 28px; height: 28px; border-radius: 9px; background: var(--capx-glow); color: var(--capx-gold); font-size: .8rem; font-weight: 900; }
+.orvex-root .capx-block-head h2 { font-size: .98rem; font-weight: 900; letter-spacing: -.02em; }
+.orvex-root .capx-block-head small { display: block; margin-top: 2px; color: var(--capx-muted); font-size: .7rem; line-height: 1.4; }
+
+/* Tarjetas de estilo */
+.orvex-root .cap-style-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.orvex-root .cap-style-card {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    min-width: 0; min-height: 96px; padding: 9px 6px;
+    border: 1px solid var(--capx-line); border-radius: 15px;
+    background: var(--capx-surface-2); color: var(--capx-muted);
+    text-align: center; cursor: pointer; transition: all var(--motion-standard) ease;
+}
+.orvex-root .cap-style-card:hover { transform: translateY(-2px); border-color: var(--capx-gold); }
+.orvex-root .cap-style-card.activo { border-color: var(--capx-gold); background: var(--capx-glow); color: var(--capx-gold); box-shadow: inset 0 0 0 1px var(--capx-gold); }
+.orvex-root .cap-style-icon { display: grid; place-items: center; width: 100%; height: 44px; border-radius: 11px; background: rgb(212 175 55 / 10%); }
+.orvex-root .cap-style-icon svg.cap-silueta { width: 56px !important; height: 38px !important; display: block; }
+.orvex-root .cap-style-text { display: grid; gap: 1px; width: 100%; overflow: hidden; }
+.orvex-root .cap-style-text strong { display: block; color: var(--capx-text); font-size: .73rem; font-weight: 850; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.orvex-root .cap-style-text small { display: block; font-size: .62rem; font-weight: 750; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.orvex-root .cap-style-dot { position: absolute; top: 9px; right: 9px; width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--capx-line); }
+.orvex-root .cap-style-card.activo .cap-style-dot { background: var(--capx-gold); border-color: var(--capx-gold); }
+
+/* Pestañas de zona */
+.orvex-root .capx-zones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.orvex-root .capx-zone {
+    display: flex; align-items: center; gap: 9px; padding: 9px;
+    border: 1px solid var(--capx-line); border-radius: 13px;
+    background: var(--capx-surface-2); color: var(--capx-text);
+    text-align: left; cursor: pointer; transition: all var(--motion-fast) ease;
+}
+.orvex-root .capx-zone:hover { border-color: var(--capx-gold); }
+.orvex-root .capx-zone.activo { border-color: var(--capx-gold); background: var(--capx-glow); }
+.orvex-root .capx-zone-swatch { flex: 0 0 26px; width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--capx-line); box-shadow: inset 0 0 0 2px rgb(255 255 255 / 25%); }
+.orvex-root .capx-zone-text { display: grid; gap: 1px; }
+.orvex-root .capx-zone-text strong { font-size: .74rem; font-weight: 850; }
+.orvex-root .capx-zone-text small { color: var(--capx-muted); font-size: .62rem; font-weight: 700; }
+
+/* Estudio de color */
+.orvex-root .capx-card { display: grid; gap: 14px; padding: 15px; border: 1px solid var(--capx-line); border-radius: 16px; background: var(--capx-bg); }
+.orvex-root .capx-card-head { display: flex; align-items: center; gap: 10px; }
+.orvex-root .capx-card-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--capx-glow); color: var(--capx-gold); }
+.orvex-root .capx-card-head div { display: grid; }
+.orvex-root .capx-card-head strong { font-size: .82rem; font-weight: 900; }
+.orvex-root .capx-card-head small { color: var(--capx-muted); font-size: .66rem; font-weight: 700; }
+.orvex-root .capx-mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 1px solid var(--capx-line); border-radius: 12px; background: var(--capx-surface); }
+.orvex-root .capx-mode-switch button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px; border: 0; border-radius: 9px; background: transparent; color: var(--capx-muted); font-size: .73rem; font-weight: 800; cursor: pointer; transition: all var(--motion-fast) ease; }
+.orvex-root .capx-mode-switch button.activo { background: var(--capx-gold); color: #1a1302; box-shadow: 0 6px 16px -8px var(--capx-gold); }
+.orvex-root .capx-solid, .orvex-root .capx-gradient { display: grid; gap: 13px; }
+.orvex-root .capx-palette { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.orvex-root .capx-dot { width: 100%; aspect-ratio: 1; border: 2px solid var(--capx-bg); border-radius: 50%; box-shadow: 0 0 0 1px var(--capx-line); cursor: pointer; transition: transform var(--motion-fast) ease, box-shadow var(--motion-fast) ease; }
+.orvex-root .capx-dot:hover { transform: scale(1.12); }
+.orvex-root .capx-dot.activo { box-shadow: 0 0 0 2px var(--capx-gold); transform: scale(1.1); }
+.orvex-root .capx-solid-foot { display: flex; align-items: end; gap: 10px; }
+.orvex-root .capx-color-preview { flex: 0 0 44px; height: 44px; border-radius: 12px; border: 1px solid var(--capx-line); }
+.orvex-root .capx-hex { display: grid; gap: 5px; flex: 1; }
+.orvex-root .capx-hex-label, .orvex-root .capx-mini-label { color: var(--capx-muted); font-size: .64rem; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; }
+.orvex-root .capx-hex-control { display: flex; gap: 6px; }
+.orvex-root .capx-hex-control input[type='color'] { width: 44px; height: 40px; padding: 3px; border: 1px solid var(--capx-line); border-radius: 10px; background: var(--capx-surface); cursor: pointer; }
+.orvex-root .capx-hex-control input[type='text'] { flex: 1; min-width: 0; height: 40px; padding: 0 10px; border: 1px solid var(--capx-line); border-radius: 10px; background: var(--capx-surface); color: var(--capx-text); font-family: ui-monospace, monospace; font-size: .78rem; text-transform: uppercase; }
+.orvex-root .capx-segment { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 1px solid var(--capx-line); border-radius: 11px; background: var(--capx-surface); }
+.orvex-root .capx-segment button { padding: 7px; border: 0; border-radius: 8px; background: transparent; color: var(--capx-muted); font-size: .7rem; font-weight: 800; cursor: pointer; }
+.orvex-root .capx-segment button.activo { background: var(--capx-glow); color: var(--capx-gold); }
+.orvex-root .capx-toggle { display: inline-flex; align-items: center; gap: 8px; width: max-content; border: 0; background: transparent; color: var(--capx-muted); font-size: .72rem; font-weight: 800; cursor: pointer; }
+.orvex-root .capx-toggle-track { position: relative; display: inline-block; flex: 0 0 34px; width: 34px; height: 19px; border-radius: 999px; background: var(--capx-line); transition: background var(--motion-fast) ease; }
+.orvex-root .capx-toggle-track.on, .orvex-root .capx-toggle.activo .capx-toggle-track { background: var(--capx-gold); }
+.orvex-root .capx-toggle-thumb { position: absolute; top: 3px; left: 3px; width: 13px; height: 13px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 25%); transition: transform var(--motion-fast) ease; }
+.orvex-root .capx-toggle-track.on .capx-toggle-thumb, .orvex-root .capx-toggle.activo .capx-toggle-thumb { transform: translateX(15px); }
+.orvex-root .capx-stops { display: grid; gap: 10px; }
+.orvex-root .capx-angle { display: grid; gap: 6px; }
+.orvex-root .capx-angle span { display: flex; justify-content: space-between; color: var(--capx-muted); font-size: .7rem; font-weight: 750; }
+.orvex-root .capx-angle strong { color: var(--capx-gold); }
+.orvex-root .capx-angle input[type='range'] { width: 100%; accent-color: var(--capx-gold); cursor: pointer; }
+.orvex-root .capx-hint-inline { color: var(--capx-muted); font-size: .66rem; font-weight: 650; }
+.orvex-root .capx-gradient-preview { position: relative; min-height: 66px; border-radius: 12px; border: 1px solid var(--capx-line); overflow: hidden; }
+.orvex-root .capx-gradient-preview::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, rgb(0 0 0 / 8%) 0 2px, transparent 2px 5px); mix-blend-mode: multiply; }
+.orvex-root .capx-gradient-preview span { position: absolute; bottom: 5px; left: 8px; z-index: 1; padding: 3px 7px; border-radius: 7px; background: rgb(255 255 255 / 72%); color: #4b3a12; font-size: .6rem; font-weight: 850; }
+.orvex-root .capx-metals { display: grid; gap: 8px; padding-top: 4px; border-top: 1px dashed var(--capx-line); }
+.orvex-root .capx-metal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+.orvex-root .capx-metal { display: flex; align-items: center; gap: 7px; padding: 8px; border: 1px solid var(--capx-line); border-radius: 10px; background: var(--capx-surface); color: var(--capx-text); font-size: .7rem; font-weight: 800; cursor: pointer; }
+.orvex-root .capx-metal.activo { border-color: var(--capx-gold); background: var(--capx-glow); }
+.orvex-root .capx-metal > span:first-child { width: 15px; height: 15px; border-radius: 50%; border: 1px solid var(--capx-line); }
+.orvex-root .capx-metal svg { margin-left: auto; color: var(--capx-gold); }
+.orvex-root .capx-sticker { display: flex; align-items: center; gap: 9px; padding: 10px; border: 1px solid var(--capx-line); border-radius: 12px; background: var(--capx-surface); color: var(--capx-text); text-align: left; cursor: pointer; }
+.orvex-root .capx-sticker > svg { color: var(--capx-gold); flex: 0 0 auto; }
+.orvex-root .capx-sticker > span:nth-child(2) { display: grid; flex: 1; }
+.orvex-root .capx-sticker strong { font-size: .72rem; }
+.orvex-root .capx-sticker small { color: var(--capx-muted); font-size: .62rem; }
+.orvex-root .capx-apply-all { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; border: 1px dashed var(--capx-gold); border-radius: 10px; background: transparent; color: var(--capx-gold); font-size: .72rem; font-weight: 850; cursor: pointer; transition: background var(--motion-fast) ease; }
+.orvex-root .capx-apply-all:hover { background: var(--capx-glow); }
+
+/* Acabados */
+.orvex-root .capx-finish { display: grid; gap: 8px; }
+.orvex-root .capx-finish-card { display: flex; align-items: center; gap: 11px; padding: 10px; border: 1px solid var(--capx-line); border-radius: 13px; background: var(--capx-surface-2); color: var(--capx-text); text-align: left; cursor: pointer; transition: all var(--motion-fast) ease; }
+.orvex-root .capx-finish-card:hover { border-color: var(--capx-gold); }
+.orvex-root .capx-finish-card.activo { border-color: var(--capx-gold); background: var(--capx-glow); }
+.orvex-root .capx-finish-swatch { flex: 0 0 34px; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--capx-line); }
+.orvex-root .capx-finish-swatch.algodon { background: repeating-linear-gradient(45deg, #e7e0cf 0 3px, #cfc5ad 3px 5px); }
+.orvex-root .capx-finish-swatch.tecnica { background: linear-gradient(135deg, #dbe4e8, #8fa5ae); }
+.orvex-root .capx-finish-swatch.metalico { background: linear-gradient(135deg, #fde68a, #d4af37 45%, #8a6600); }
+.orvex-root .capx-finish-card span:last-child { display: grid; }
+.orvex-root .capx-finish-card strong { font-size: .75rem; }
+.orvex-root .capx-finish-card small { color: var(--capx-muted); font-size: .64rem; }
+
+/* Sticky footer */
+.orvex-root .capx-footer { position: sticky; bottom: 0; z-index: 4; display: grid; gap: 10px; padding: 15px clamp(16px, 1.8vw, 24px) calc(15px + env(safe-area-inset-bottom)); border-top: 1px solid var(--capx-line); background: var(--capx-glass); backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%); box-shadow: 0 -18px 40px -30px rgb(31 41 55 / 45%); }
+.orvex-root .capx-qty-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.orvex-root .capx-qty-row > div:first-child { display: grid; gap: 2px; }
+.orvex-root .capx-qty-row small { color: var(--capx-muted); font-size: .64rem; }
+.orvex-root .capx-qty { display: flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid var(--capx-line); border-radius: 12px; background: var(--capx-surface); }
+.orvex-root .capx-qty button { display: grid; place-items: center; width: 31px; height: 31px; border: 0; border-radius: 9px; background: var(--capx-glow); color: var(--capx-gold); cursor: pointer; }
+.orvex-root .capx-qty button:disabled { opacity: .4; cursor: not-allowed; }
+.orvex-root .capx-qty input { width: 58px; height: 31px; border: 0; background: transparent; color: var(--capx-text); font-size: .92rem; font-weight: 900; text-align: center; -moz-appearance: textfield; }
+.orvex-root .capx-qty input::-webkit-inner-spin-button, .orvex-root .capx-qty input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.orvex-root .capx-qty-quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.orvex-root .capx-qty-quick button { padding: 6px; border: 1px solid var(--capx-line); border-radius: 9px; background: transparent; color: var(--capx-muted); font-size: .7rem; font-weight: 850; cursor: pointer; }
+.orvex-root .capx-qty-quick button.activo { border-color: var(--capx-gold); background: var(--capx-glow); color: var(--capx-gold); }
+.orvex-root .capx-summary { display: flex; flex-wrap: wrap; gap: 6px; }
+.orvex-root .capx-summary-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border: 1px solid var(--capx-line); border-radius: 999px; background: var(--capx-surface); color: var(--capx-muted); font-size: .62rem; font-weight: 800; }
+.orvex-root .capx-summary-chip i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--capx-line); }
+.orvex-root .capx-cta { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; font-size: .84rem; }
+.orvex-root .capx-message { margin: 0; padding: 9px 11px; border-radius: 10px; background: var(--capx-glow); color: var(--capx-text); font-size: .71rem; font-weight: 700; line-height: 1.45; }
+.orvex-root .capx-message.is-error { background: rgb(239 68 68 / 12%); color: #b91c1c; }
+.orvex-root .capx-footer-note { margin: 0; text-align: center; color: var(--capx-muted); font-size: .62rem; line-height: 1.4; }
+.orvex-root .capx-footer-note strong { color: var(--capx-gold); }
+
+/* Responsive */
+@media (max-width: 1180px) {
+    .orvex-root .capx-layout { grid-template-columns: minmax(0, 1fr); }
+    .orvex-root .capx-viewer { position: relative; top: 0; }
+    .orvex-root .capx-panel { min-height: 0; max-height: none; }
+    .orvex-root .capx-panel-scroll { overflow: visible; }
+    .orvex-root .capx-canvas { min-height: 460px; }
+}
+@media (max-width: 620px) {
+    .orvex-root .capx { padding: 18px 12px 44px; }
+    .orvex-root .capx-head { margin-bottom: 20px; }
+    .orvex-root .capx-head h1 { font-size: 1.85rem; }
+    .orvex-root .cap-style-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .orvex-root .capx-zones { grid-template-columns: 1fr 1fr; }
+    .orvex-root .capx-palette { grid-template-columns: repeat(6, 1fr); gap: 6px; }
+    .orvex-root .capx-canvas { min-height: 340px; }
+    .orvex-root .capx-viewbar { bottom: 44px; gap: 1px; padding: 5px; }
+    .orvex-root .capx-viewbar button { padding: 7px 8px; font-size: .63rem; }
+    .orvex-root .capx-viewbar button svg { width: 13px; height: 13px; }
+    .orvex-root .capx-viewer-tip { font-size: .6rem; }
+}
+
+
+/* ==========================================================================
+   BLOQUE VISUAL A — branding B2B dinámico, ConfirmDialog y SmartDataTable
+   Capa final: mismo sistema crema/dorado, sin <style> inyectado (CSP-safe).
+   ========================================================================== */
+
+/* Contraste automático: el texto de botones dorados sigue --orvex-gold-fg,
+   calculado en JS desde la luminancia del color elegido por el revendedor. */
+:root { --orvex-gold-fg: #0B0B0D; }
+.orvex-root button:has(svg):where([class*="primary"], [class*="buy"], [class*="cta"], [class*="submit"]) { color: var(--orvex-gold-fg, #0B0B0D); }
+
+/* El scope de storefront hereda el color del dueño; fuera de él no cambia nada. */
+.storefront-scope .product-card,
+.storefront-scope #catalog-results h2,
+.storefront-scope .catalog-category-nav button.activo { color: var(--orvex-gold, #d4af37); }
+.storefront-scope .admin-panel-header h2,
+.storefront-scope .customer-orders-panel h2 { color: var(--text-main, #2c3440); }
+
+/* El hero ya no se atenúa en móvil: object-contain muestra la imagen completa. */
+@media (max-width: 639px) {
+    .orvex-hero-media { opacity: 1 !important; transform: none !important; }
+}
+
+/* --- ConfirmDialog (reemplazo accesible de alert/confirm/prompt) --------- */
+.orvex-confirm-backdrop {
+    position: fixed; inset: 0; z-index: 1200;
+    display: grid; place-items: center; padding: 18px;
+    background: rgba(20, 16, 8, 0.62); backdrop-filter: blur(4px);
+}
+.orvex-confirm-box {
+    width: min(100%, 440px); padding: 26px;
+    border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 28%));
+    border-radius: 20px;
+    background: var(--bg-card, #fffaf4);
+    box-shadow: 0 30px 80px -30px rgba(15, 23, 42, 0.6);
+    text-align: left;
+}
+.orvex-confirm-icono {
+    display: grid; place-items: center; width: 42px; height: 42px;
+    margin-bottom: 12px; border-radius: 12px;
+    background: rgb(212 175 55 / 14%); color: var(--orvex-gold, #d4af37);
+}
+.orvex-confirm-icono.es-peligroso { background: rgb(220 38 38 / 12%); color: #b91c1c; }
+.orvex-confirm-icono.es-info { background: rgb(212 175 55 / 14%); color: var(--orvex-gold, #d4af37); }
+.orvex-confirm-box h2 { margin: 0; font-size: 1.15rem; font-weight: 850; color: var(--text-main, #2c3440); }
+.orvex-confirm-box p { margin: 8px 0 0; font-size: .84rem; line-height: 1.55; color: var(--text-muted, #6b7280); }
+.orvex-confirm-campo { display: grid; gap: 6px; margin-top: 16px; }
+.orvex-confirm-campo span { font-size: .7rem; font-weight: 800; letter-spacing: .04em; color: var(--text-muted, #6b7280); }
+.orvex-confirm-campo input {
+    width: 100%; min-height: 44px; padding: 10px 12px;
+    border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 28%));
+    border-radius: 11px; background: var(--bg-card, #fffaf4); color: var(--text-main, #2c3440);
+    font-size: .85rem;
+}
+.orvex-confirm-campo input:focus { outline: 2px solid var(--orvex-gold, #d4af37); outline-offset: 2px; }
+.orvex-confirm-acciones { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+.orvex-confirm-acciones button { min-height: 40px; padding: 0 16px; border-radius: 10px; font-size: .78rem; font-weight: 800; cursor: pointer; transition: transform .18s ease, filter .18s ease; }
+.orvex-confirm-acciones button:active { transform: scale(.97); }
+.orvex-confirm-cancelar { border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 28%)); background: transparent; color: var(--text-muted, #6b7280); }
+.orvex-confirm-aceptar { border: 1px solid transparent; background: var(--orvex-gold, #d4af37); color: var(--orvex-gold-fg, #0B0B0D); }
+.orvex-confirm-aceptar.es-peligroso { background: #b91c1c; color: #fff; }
+.orvex-confirm-aceptar:disabled { opacity: .5; cursor: not-allowed; }
+
+/* --- SmartDataTable ------------------------------------------------------- */
+.sdt-root { display: grid; gap: 14px; }
+.sdt-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sdt-search, .sdt-filter {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 40px;
+    padding: 0 12px; border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 28%));
+    border-radius: 10px; background: var(--bg-card, #fffaf4); color: var(--text-muted, #6b7280);
+}
+.sdt-search { flex: 1 1 240px; }
+.sdt-search input, .sdt-filter select {
+    width: 100%; border: 0; outline: 0; background: transparent;
+    color: var(--text-main, #2c3440); font-size: .8rem; font-family: inherit;
+}
+.sdt-filter { flex: 0 0 auto; }
+.sdt-filter select { width: auto; cursor: pointer; }
+.sdt-scroll { overflow-x: auto; border: 1px solid var(--border-color, rgb(180 134 40 / 20%)); border-radius: 14px; background: var(--bg-card, #fffaf4); }
+.sdt-table { width: 100%; border-collapse: collapse; font-size: .78rem; }
+.sdt-table thead th {
+    position: sticky; top: 0; z-index: 2;
+    padding: 11px 13px; text-align: left; white-space: nowrap;
+    background: var(--bg-box, #f8f3e9); color: var(--text-muted, #6b7280);
+    font-size: .64rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase;
+    border-bottom: 1px solid var(--border-color, rgb(180 134 40 / 20%));
+}
+.sdt-sort { display: inline-flex; align-items: center; gap: 4px; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.sdt-table tbody td { padding: 11px 13px; border-bottom: 1px solid var(--border-color, rgb(180 134 40 / 14%)); color: var(--text-main, #2c3440); vertical-align: middle; }
+.sdt-table tbody tr:last-child td { border-bottom: 0; }
+.sdt-table tbody tr:hover { background: var(--orvex-panel-glow, rgb(212 175 55 / 7%)); }
+.sdt-table td small { display: block; margin-top: 2px; font-size: .66rem; color: var(--text-muted, #6b7280); }
+.sdt-table form { display: flex; align-items: center; gap: 6px; }
+.sdt-table form input { width: 92px; min-height: 34px; padding: 6px 8px; border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 28%)); border-radius: 8px; background: var(--bg-card, #fffaf4); color: var(--text-main, #2c3440); font-size: .74rem; }
+.sdt-table form button { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 8px; background: var(--orvex-gold, #d4af37); color: var(--orvex-gold-fg, #0B0B0D); cursor: pointer; }
+.sdt-movil { display: none; gap: 10px; }
+.sdt-card { padding: 13px; border: 1px solid var(--border-color, rgb(180 134 40 / 20%)); border-radius: 13px; background: var(--bg-card, #fffaf4); }
+.sdt-card-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--border-color, rgb(180 134 40 / 16%)); }
+.sdt-card-row:last-child { border-bottom: 0; }
+.sdt-card-label { flex: 0 0 38%; font-size: .62rem; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted, #6b7280); }
+.sdt-card-value { flex: 1; min-width: 0; font-size: .76rem; text-align: right; color: var(--text-main, #2c3440); }
+.sdt-card-value form { justify-content: flex-end; }
+.sdt-paginacion { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: .7rem; color: var(--text-muted, #6b7280); }
+.sdt-pag-botones { display: inline-flex; align-items: center; gap: 10px; }
+.sdt-pag-botones button { width: 30px; height: 30px; border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 28%)); border-radius: 8px; background: var(--bg-card, #fffaf4); color: var(--text-main, #2c3440); font-size: 1.1rem; cursor: pointer; }
+.sdt-pag-botones button:disabled { opacity: .4; cursor: not-allowed; }
+.sdt-page-size { display: inline-flex; align-items: center; gap: 6px; }
+.sdt-page-size select { padding: 5px; border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 28%)); border-radius: 7px; background: var(--bg-card, #fffaf4); color: var(--text-main, #2c3440); font-family: inherit; }
+
+@media (max-width: 767px) {
+    .sdt-desktop { display: none; }
+    .sdt-movil { display: grid; }
+    .sdt-toolbar { align-items: stretch; }
+    .sdt-search, .sdt-filter { flex: 1 1 100%; }
+    .sdt-paginacion { justify-content: center; }
+}
+
+
+/* ==========================================================================
+   BLOQUE VISUAL B — mapas, logo 3D y constructor de tiendas con preview
+   ========================================================================== */
+
+/* --- Logo en el configurador 3D ----------------------------------------- */
+.capx-logo-block .capx-step { background: rgb(212 175 55 / 14%); color: var(--orvex-gold, #d4af37); }
+.capx-logo-upload {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 40px;
+    padding: 0 14px; border: 1px dashed var(--orvex-gold, #d4af37); border-radius: 10px;
+    color: var(--orvex-gold, #d4af37); font-size: .76rem; font-weight: 800; cursor: pointer;
+}
+.capx-logo-upload input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.capx-logo-controls { display: grid; gap: 10px; margin-top: 12px; }
+.capx-logo-controls img { width: 64px; height: 64px; object-fit: contain; border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 28%)); border-radius: 10px; background: #fff; padding: 6px; }
+.capx-logo-scale { display: grid; gap: 4px; font-size: .68rem; font-weight: 800; color: var(--text-muted, #6b7280); }
+.capx-logo-scale input { width: 100%; accent-color: var(--orvex-gold, #d4af37); cursor: pointer; }
+.capx-logo-remove { display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 7px 10px; border: 1px solid rgb(220 38 38 / 30%); border-radius: 8px; background: transparent; color: #b91c1c; font-size: .7rem; font-weight: 800; cursor: pointer; }
+
+/* --- Vista previa del storefront ---------------------------------------- */
+.store-preview { display: grid; gap: 12px; margin: 16px 0; padding: 16px; border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 28%)); border-radius: 16px; background: var(--bg-card, #fffaf4); }
+.store-preview-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.store-preview-head h3 { margin: 2px 0 0; font-size: 1rem; font-weight: 850; color: var(--text-main, #2c3440); }
+.store-preview-toggle { display: inline-flex; gap: 4px; padding: 3px; border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 28%)); border-radius: 10px; }
+.store-preview-toggle button { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border: 0; border-radius: 7px; background: transparent; color: var(--text-muted, #6b7280); font-size: .7rem; font-weight: 800; cursor: pointer; }
+.store-preview-toggle button.activo { background: var(--orvex-gold, #d4af37); color: var(--orvex-gold-fg, #0B0B0D); }
+.store-preview-frame { --preview-primary: #d4af37; --preview-accent: #16202e; --preview-fg: #0B0B0D; overflow: hidden; margin: 0 auto; border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 28%)); border-radius: 12px; background: #f8f6f1; box-shadow: var(--orvex-shadow-soft, 0 10px 30px -18px rgba(15,23,42,.35)); transition: width .3s ease; }
+.store-preview-frame.desktop { width: 100%; }
+.store-preview-frame.movil { width: min(100%, 320px); }
+.store-preview-navbar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #fff; border-bottom: 1px solid rgb(180 134 40 / 14%); }
+.store-preview-navbar img { width: 26px; height: 26px; object-fit: contain; }
+.store-preview-logo-vacio { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; background: var(--preview-primary); color: var(--preview-fg); font-size: .45rem; font-weight: 900; }
+.store-preview-navbar strong { font-size: .68rem; color: var(--text-main, #2c3440); }
+.store-preview-navbar small { color: var(--preview-primary); font-size: .55rem; }
+.store-preview-hero { position: relative; min-height: 130px; overflow: hidden; background: var(--preview-accent); }
+.store-preview-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
+.store-preview-hero-copy { position: relative; padding: 18px 14px; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
+.store-preview-hero-copy span { font-size: .5rem; font-weight: 900; letter-spacing: .16em; color: var(--preview-primary); }
+.store-preview-hero-copy h4 { margin: 5px 0 3px; font-size: .95rem; font-weight: 900; line-height: 1.1; }
+.store-preview-hero-copy p { margin: 0 0 8px; font-size: .58rem; line-height: 1.4; }
+.store-preview-hero-copy button { padding: 5px 10px; border: 0; border-radius: 7px; background: var(--preview-primary); color: var(--preview-fg); font-size: .55rem; font-weight: 900; }
+.store-preview-benefits { display: flex; justify-content: space-around; gap: 6px; padding: 8px; background: #fff; font-size: .5rem; font-weight: 700; color: var(--text-muted, #6b7280); }
+.store-preview-products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px; }
+.store-preview-products span { aspect-ratio: 1; border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 20%)); border-radius: 8px; background: linear-gradient(145deg, #fff, #f0e9d8); }
+.store-preview-note { margin: 0; font-size: .66rem; color: var(--text-muted, #6b7280); }
+
+/* --- Categorías propias de la tienda ------------------------------------ */
+.store-categories-panel { display: grid; gap: 12px; margin: 18px 0; padding: 16px; border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 28%)); border-radius: 16px; background: var(--bg-card, #fffaf4); }
+.store-categories-panel h3 { display: inline-flex; align-items: center; gap: 7px; margin: 2px 0 0; font-size: 1rem; color: var(--text-main, #2c3440); }
+.store-categories-panel h3 svg { color: var(--orvex-gold, #d4af37); }
+.store-category-form { display: flex; flex-wrap: wrap; gap: 8px; }
+.store-category-form input { flex: 1 1 220px; min-height: 40px; padding: 8px 11px; border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 28%)); border-radius: 10px; background: #fff; color: var(--text-main, #2c3440); font-family: inherit; font-size: .78rem; }
+.store-category-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.store-category-list li { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border: 1px solid var(--border-color, rgb(180 134 40 / 18%)); border-radius: 10px; background: #fff; }
+.store-category-list strong { font-size: .78rem; color: var(--text-main, #2c3440); }
+.store-category-list small { flex: 1; font-size: .62rem; color: var(--text-muted, #6b7280); }
+.store-category-list button { border: 0; background: transparent; color: #b91c1c; cursor: pointer; }
+.store-category-assign { display: grid; gap: 7px; }
+.store-category-assign h4 { margin: 6px 0 0; font-size: .76rem; color: var(--text-main, #2c3440); }
+.store-category-assign label { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px; border-bottom: 1px dashed var(--border-color, rgb(180 134 40 / 16%)); }
+.store-category-assign label span strong { display: block; font-size: .72rem; color: var(--text-main, #2c3440); }
+.store-category-assign label span small { font-size: .6rem; color: var(--text-muted, #6b7280); }
+.store-category-assign select { max-width: 170px; min-height: 34px; padding: 5px 7px; border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 28%)); border-radius: 8px; background: #fff; color: var(--text-main, #2c3440); font-family: inherit; font-size: .68rem; }
+
+/* --- Mapas de envío (barra de estados animada) -------------------------- */
+.delivery-progress { display: flex; gap: 4px; margin-top: 10px; }
+.delivery-progress span { flex: 1; height: 5px; border-radius: 99px; background: var(--border-color, rgb(180 134 40 / 20%)); overflow: hidden; }
+.delivery-progress span::after { content: ''; display: block; width: 0; height: 100%; border-radius: 99px; background: var(--orvex-gold, #d4af37); animation: orvex-progress-fill .7s ease forwards; }
+.delivery-progress span.is-done::after { width: 100%; }
+@keyframes orvex-progress-fill { to { width: 100%; } }
+.delivery-courier-card { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 12px; border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 28%)); border-radius: 12px; background: #fff; }
+.delivery-courier-card > span:first-child { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgb(212 175 55 / 14%); color: var(--orvex-gold, #d4af37); }
+.delivery-courier-card strong { display: block; font-size: .74rem; color: var(--text-main, #2c3440); }
+.delivery-courier-card small { font-size: .62rem; color: var(--text-muted, #6b7280); }
+.store-geo-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+@media (max-width: 640px) { .store-geo-fields { grid-template-columns: 1fr; } }
+
+
+/* --- 2FA: clave secreta copiable y botón de activación ------------------ */
+.twofa-secret { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 2px 0 12px; padding: 8px; border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 28%)); border-radius: 10px; background: var(--bg-card, #fffaf4); }
+.twofa-secret code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .82rem; letter-spacing: 2px; color: var(--text-main, #2c3440); word-break: break-all; user-select: all; background: transparent; border: 0; padding: 0; }
+.twofa-secret button { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 5px 10px; border: 1px solid var(--orvex-gold, #d4af37); border-radius: 8px; background: var(--orvex-panel-glow, rgb(212 175 55 / 12%)); color: var(--orvex-gold, #d4af37); font-size: .7rem; font-weight: 800; cursor: pointer; transition: transform .18s ease; }
+.twofa-secret button:active { transform: scale(.96); }
+
+
+
+/* Carrito: ciudad y cupón en dos columnas (ahorro vertical ~35%) */
+.cart-fields-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 420px) { .cart-fields-grid { grid-template-columns: 1fr; } }
+
+
+
+/* Tablas y selectors dentro de modales/drawers nunca por debajo de 110px */
+.cart-fields-grid input, .cart-fields-grid select { min-width: 110px; width: 100%; }
+.ficha-modal-box input, .ficha-modal-box select { min-width: 110px; }
+
+
+/* Insignia de confianza bajo el botón de pago */
+.cart-trust-badge { display: grid; gap: 6px; margin-top: 10px; padding: 10px 11px; border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 26%)); border-radius: 11px; background: var(--orvex-panel-glow, rgb(212 175 55 / 9%)); }
+.cart-trust-line { font-size: .66rem; font-weight: 750; line-height: 1.4; color: var(--text-main, #0f172a); }
+.cart-trust-methods { display: flex; flex-wrap: wrap; gap: 5px; }
+.cart-trust-methods em { padding: 3px 7px; border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 26%)); border-radius: 6px; background: var(--bg-card, #fffaf4); font-size: .6rem; font-style: normal; font-weight: 800; color: var(--orvex-gold-action); }
+
+/* Vista de confirmación posterior al pago */
+.checkout-success-overlay { position: fixed; inset: 0; z-index: var(--z-modal, 300); display: grid; place-items: center; padding: 16px; background: rgba(15 23 42 / 72%); backdrop-filter: blur(4px); }
+.checkout-success-card { width: min(100%, 520px); max-height: 92vh; overflow-y: auto; padding: 26px; border: 1px solid var(--orvex-panel-line, rgb(180 134 40 / 28%)); border-radius: 20px; background: var(--bg-card, #fffaf4); text-align: center; box-shadow: 0 40px 90px -40px rgba(15,23,42,.6); }
+.checkout-success-icon { display: grid; place-items: center; width: 60px; height: 60px; margin: 0 auto 12px; border-radius: 50%; background: rgb(22 163 74 / 12%); color: #16a34a; }
+.checkout-success-card h2 { margin: 0; font-size: 1.4rem; font-weight: 850; color: var(--text-main, #0f172a); }
+.checkout-success-sub { margin: 6px 0 18px; font-size: .8rem; color: var(--text-muted, #334155); }
+.checkout-success-grid { display: grid; gap: 7px; margin: 0 0 14px; text-align: left; }
+.checkout-success-grid > div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 11px; border-radius: 10px; background: var(--bg-box, #f8f3e9); }
+.checkout-success-grid dt { font-size: .7rem; font-weight: 800; color: var(--text-muted, #334155); }
+.checkout-success-grid dd { margin: 0; font-size: .72rem; color: var(--text-main, #0f172a); word-break: break-all; }
+.checkout-success-eta { display: flex; align-items: center; gap: 10px; padding: 11px 13px; border: 1px dashed var(--orvex-gold-action); border-radius: 11px; text-align: left; color: var(--orvex-gold-action); }
+.checkout-success-eta strong { display: block; font-size: .7rem; }
+.checkout-success-eta span { font-size: .72rem; color: var(--text-main, #0f172a); }
+.checkout-success-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+.checkout-success-trust { display: inline-flex; align-items: center; gap: 5px; margin: 14px 0 0; font-size: .66rem; color: var(--orvex-gold-action); }
+
+
+/* Registro: fila de indicativo + teléfono y medidor de contraseña */
+.auth-phone-row { display: flex; gap: 8px; align-items: stretch; }
+.auth-phone-row select { flex: 0 0 auto; min-width: 120px; }
+.auth-phone-row input { flex: 1 1 auto; }
+.auth-password-strength { margin: -6px 0 0; padding: 7px 10px; border-radius: 8px; background: rgb(220 38 38 / 8%); color: #991b1b; font-size: .68rem; font-weight: 750; }
+.auth-password-strength.es-fuerte { background: rgb(22 163 74 / 10%); color: #15803d; }
+@media (max-width: 480px) { .auth-phone-row { flex-direction: column; } .auth-phone-row select { width: 100%; } }
+
+
+/* Login: contener adornos del brand en móvil para evitar overflow horizontal */
+@media (max-width: 640px) {
+    .auth-brand-shape, .auth-brand-glow { max-width: 100%; overflow: hidden; }
+    [class*="auth-card"], [class*="auth-panel"], .auth-form { max-width: 100vw; overflow-x: hidden; }
+}
+
+
+.orvex-root .auth-brand-shape, .orvex-root .auth-brand-glow {
+    max-width: 100vw;
+    right: 0;
+}
+@media (max-width: 640px) {
+    .orvex-root .auth-brand-shape, .orvex-root .auth-brand-glow { display: none; }
+}
+
+
+/* Alerta de error en el carrito: roja, legible y accesible */
+.cart-order-alert {
+    display: flex; align-items: flex-start; gap: 9px;
+    margin: 0 0 12px; padding: 11px 12px;
+    border: 1px solid rgb(220 38 38 / 34%); border-left: 4px solid #b91c1c;
+    border-radius: 11px; background: rgb(220 38 38 / 8%);
+    color: #991b1b; font-size: .74rem; font-weight: 700; line-height: 1.45;
+}
+.cart-order-alert svg { flex: 0 0 auto; margin-top: 1px; color: #b91c1c; }
+
+
+/* ==========================================================================
+   Chatbot IA ORVEX — tema claro (Marfil & Champagne Gold)
+   ========================================================================== */
+.ai-chat-widget {
+    --ai-primary: #d4af37;
+    --ai-ink: #18181b;
+    --ai-cream: #faf8f5;
+    --ai-line: #e6dec8;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+.ai-chat-flotante {
+    position: fixed; right: 20px; bottom: 20px; z-index: var(--z-toast, 400);
+    display: grid; place-items: center; width: 56px; height: 56px;
+    border: 1px solid #b48a1e; border-radius: 50%;
+    background: var(--ai-primary); color: var(--ai-ink);
+    box-shadow: 0 14px 34px -14px rgba(180, 138, 30, 0.75); cursor: pointer;
+}
+.ai-chat-panel {
+    position: fixed; right: 20px; bottom: 88px; z-index: var(--z-toast, 400);
+    display: flex; flex-direction: column; width: min(380px, calc(100vw - 32px));
+    max-height: min(620px, calc(100vh - 120px)); overflow: hidden;
+    border: 1px solid var(--ai-line); border-radius: 18px;
+    background: var(--ai-cream); color: var(--ai-ink);
+    box-shadow: 0 26px 70px -28px rgba(15, 23, 42, 0.28);
+}
+.ai-chat-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 14px 16px; background: #ffffff;
+    border-bottom: 1px solid var(--ai-line);
+}
+.ai-chat-kicker { display: block; font-size: .6rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; color: #b48a1e; }
+.ai-chat-header strong { display: block; margin-top: 2px; font-size: .92rem; color: var(--ai-ink); }
+.ai-chat-header button { border: 0; background: transparent; color: #475569; cursor: pointer; padding: 4px; }
+.ai-chat-messages { flex: 1 1 auto; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; padding: 14px; }
+.ai-chat-bienvenida, .ai-chat-burbuja.asesor {
+    align-self: flex-start; max-width: 86%; padding: 10px 12px; border-radius: 12px 12px 12px 3px;
+    background: #ffffff; border: 1px solid #eae4d7;
+    font-size: .76rem; line-height: 1.5; color: #1f2937;
+}
+.ai-chat-burbuja.asesor strong { color: #18181b; font-weight: 800; }
+.ai-chat-burbuja.cliente { align-self: flex-end; max-width: 86%; padding: 10px 12px; border-radius: 12px 12px 3px 12px; background: var(--ai-primary); color: var(--ai-ink); font-size: .76rem; line-height: 1.5; font-weight: 750; }
+.ai-chat-escribiendo { align-self: flex-start; font-size: .68rem; font-style: italic; color: #b48a1e; }
+.ai-chat-error { align-self: center; font-size: .68rem; color: #b91c1c; }
+.ai-chat-sugerencias { display: grid; gap: 6px; padding: 0 14px 10px; }
+.ai-chat-sugerencias button {
+    text-align: left; padding: 8px 10px; border: 1px solid #dfd6c3; border-radius: 9px;
+    background: #f5f1e8; color: #334155; font-family: inherit; font-size: .68rem; font-weight: 650; cursor: pointer;
+}
+.ai-chat-sugerencias button:hover { background: #ffffff; color: #18181b; }
+.ai-chat-form { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--ai-line); background: #ffffff; }
+.ai-chat-form input {
+    flex: 1; min-width: 0; padding: 10px 11px; border: 1px solid #dfd6c3; border-radius: 10px;
+    background: #f5f1e8; color: #334155; font-family: inherit; font-size: .74rem; outline: none;
+}
+.ai-chat-form input::placeholder { color: #64748b; }
+.ai-chat-form button { display: grid; place-items: center; width: 40px; border: 0; border-radius: 10px; background: var(--ai-primary); color: var(--ai-ink); cursor: pointer; }
+.ai-chat-form button:disabled { opacity: .45; cursor: not-allowed; }
+.ai-chat-whatsapp { display: block; padding: 10px 14px 12px; background: #f5f1e8; border-top: 1px solid #dfd6c3; font-size: .63rem; color: #334155; text-align: center; text-decoration: none; }
+.ai-chat-whatsapp:hover { color: #b48a1e; }
+
+@media (max-width: 640px) {
+    .ai-chat-flotante { right: 14px; bottom: 14px; width: 50px; height: 50px; }
+    .ai-chat-panel { right: 12px; bottom: 76px; width: calc(100vw - 24px); max-height: calc(100vh - 96px); }
+}
+
+
+/* ==========================================================================
+   Verificación OTP / 2FA — Marfil & Champagne Gold
+   ========================================================================== */
+.orvex-otp-card,
+.orvex-otp-card * { box-sizing: border-box; }
+.orvex-otp-card {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    width: 100%; max-width: 420px; margin: 0 auto;
+    gap: 14px; padding: 28px 22px;
+    border: 1px solid #e6dec8; border-radius: 18px;
+    background: #faf8f5; box-shadow: 0 24px 60px -30px rgba(15,23,42,.28);
+    text-align: center;
+}
+.orvex-otp-icon { display: grid; place-items: center; flex: 0 0 auto; width: 56px; height: 56px; border-radius: 50%; background: rgb(198 164 92 / 14%); color: #c6a45c; }
+.orvex-otp-card h2 { width: 100%; margin: 0; font-size: 1.2rem; font-weight: 850; color: #18181b; }
+.orvex-otp-card p { width: 100%; margin: 0; font-size: .78rem; line-height: 1.5; color: #334155; overflow-wrap: anywhere; }
+.orvex-otp-digits {
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem;
+    width: 100%; max-width: 336px; margin: 4px auto 2px;
+}
+.orvex-otp-digits input {
+    width: 100% !important; min-width: 0 !important; height: 50px; padding: 0;
+    box-sizing: border-box;
+    text-align: center; font-size: 1.25rem; font-weight: 800;
+    font-variant-numeric: tabular-nums; font-family: inherit;
+    color: #18181b; background: #ffffff;
+    border: 1px solid #dfd6c3; border-radius: 10px; outline: none;
+    appearance: textfield; -moz-appearance: textfield;
+}
+.orvex-otp-digits input::-webkit-outer-spin-button,
+.orvex-otp-digits input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.orvex-otp-digits input:focus { border-color: #c6a45c; box-shadow: 0 0 0 3px rgb(198 164 92 / 18%); }
+.orvex-otp-error { width: 100%; margin: 0 !important; color: #b91c1c !important; font-size: .72rem !important; }
+.orvex-otp-submit { width: 100%; max-width: 260px; min-height: 44px; margin: 2px auto 0; border: 0; border-radius: 10px; background: #d4af37; color: #18181b; font-family: inherit; font-size: .82rem; font-weight: 850; cursor: pointer; }
+.orvex-otp-submit:disabled { opacity: .5; cursor: not-allowed; }
+.orvex-otp-resend { display: block; margin: 0 auto; border: 0; background: transparent; color: #a8883f; font-family: inherit; font-size: .74rem; font-weight: 750; cursor: pointer; }
+.orvex-otp-resend:disabled { color: #94a3b8; cursor: not-allowed; }
+.orvex-otp-hint { display: block; width: 100%; margin: 0 auto; color: #64748b; font-size: .64rem; }
+@media (max-width: 640px) {
+    .orvex-otp-card { max-width: 100%; padding: 22px 16px; gap: 12px; }
+    .orvex-otp-digits { gap: .35rem; max-width: 100%; }
+    .orvex-otp-digits input { height: 46px; font-size: 1.1rem; border-radius: 8px; width: 100% !important; min-width: 0 !important; }
+}
+.orvex-otp-volver { display: block; margin: 0 auto; border: 0; background: transparent; color: #64748b; font-family: inherit; font-size: .7rem; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.orvex-otp-volver:hover { color: #a8883f; }
+
+
+/* ==========================================================================
+   Blindaje OTP dentro de la tarjeta de acceso (evita desbordes heredados).
+   ========================================================================== */
+.orvex-root .auth-screen .animated-login-card { min-width: 0 !important; overflow: hidden; }
+.orvex-root .auth-screen .animated-login-card .orvex-otp-wrapper {
+    width: 100% !important; max-width: 100% !important; min-width: 0 !important;
+    box-sizing: border-box !important; overflow: hidden;
+}
+.orvex-root .auth-screen .animated-login-card .orvex-otp-wrapper .orvex-otp-card {
+    width: 100% !important; max-width: 100% !important; min-width: 0 !important;
+    margin: 0 auto !important; box-sizing: border-box !important;
+    border: 0 !important; background: transparent !important; box-shadow: none !important;
+    padding: 0 !important; gap: 12px !important;
+}
+.orvex-root .auth-screen .animated-login-card .orvex-otp-wrapper .orvex-otp-card p {
+    width: 100% !important; max-width: 100% !important; min-width: 0 !important;
+    word-break: break-all !important; overflow-wrap: anywhere !important;
+    box-sizing: border-box !important;
+}
+.orvex-root .auth-screen .animated-login-card .orvex-otp-wrapper .orvex-otp-digits {
+    width: 100% !important; max-width: 340px !important; min-width: 0 !important;
+    margin: 4px auto 2px !important; box-sizing: border-box !important;
+}
+.orvex-root .auth-screen .animated-login-card .orvex-otp-wrapper .orvex-otp-digits input {
+    width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+}
+.orvex-root .auth-screen .animated-login-card .orvex-otp-wrapper .orvex-otp-volver {
+    display: block !important; margin: 0 auto !important;
+}
+@media (max-width: 960px) {
+    .orvex-root .auth-screen .animated-login-card .orvex-otp-wrapper .orvex-otp-card { max-width: 100% !important; }
+    .orvex-root .auth-screen .animated-login-card .orvex-otp-wrapper .orvex-otp-digits { max-width: 100% !important; }
+}
+
+
+/* Disponibilidad en tiendas aliadas dentro de la ficha de producto. */
+.sheet-allied-stores { display: grid; gap: 6px; margin-top: 12px; padding: 12px; border: 1px solid #e6dec8; border-radius: 12px; background: #faf8f5; }
+.sheet-allied-stores > span { display: flex; align-items: center; gap: 6px; font-size: .72rem; font-weight: 900; color: #1e1e1e; }
+.sheet-allied-stores > span svg { color: #c6a45c; }
+.sheet-allied-stores button { display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid #e8e0d0; border-radius: 9px; background: #fff; padding: 8px 10px; font-size: .72rem; font-weight: 700; color: #1e1e1e; }
+.sheet-allied-stores button svg { color: #c6a45c; }
+
+
+/* Modal del widget oficial Wompi — overlay oscuro centrado profesional */
+.orvex-modal-overlay.wompi-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(15, 23, 42, .72);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px; backdrop-filter: blur(3px);
+}
+.wompi-modal {
+  position: relative; width: min(100%, 420px); max-width: 420px; max-height: min(92vh, 860px);
+  overflow: auto; padding: 28px; border-radius: 20px; background: #fff;
+  box-shadow: 0 30px 80px -30px rgba(15,23,42,.65);
+  display: grid; gap: 14px; animation: wompi-in .2s ease;
+}
+@keyframes wompi-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+.wompi-brand { display: flex; align-items: center; gap: 10px; font-size: .8rem; font-weight: 900; letter-spacing: .12em; color: #8a8172; }
+.wompi-brand-mark { padding: 6px 10px; border-radius: 8px; background: #1e1e1e; color: #c6a45c; letter-spacing: .16em; }
+.wompi-brand-divider { width: 1px; height: 18px; background: #e6dec8; }
+.wompi-kicker { font-size: .65rem; font-weight: 900; letter-spacing: .2em; color: #b48642; margin: 0; }
+.wompi-modal h2 { margin: 0; font-size: 1.3rem; font-weight: 900; color: #1e1e1e; }
+.wompi-modal code { word-break: break-all; }
+.wompi-resumen { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 15px; border: 1px solid #e8e0d0; border-radius: 12px; background: #faf8f5; font-size: .76rem; color: #6b6459; }
+.wompi-resumen strong { font-size: 1.05rem; font-weight: 900; color: #1e1e1e; white-space: nowrap; }
+.wompi-container { min-height: 40px; }
+.wompi-estado { display: flex; align-items: center; gap: 8px; margin: 0; font-size: .8rem; font-weight: 700; color: #6b6459; }
+.wompi-spin { animation: wompi-spin 1s linear infinite; color: #c6a45c; }
+@keyframes wompi-spin { to { transform: rotate(360deg); } }
+.wompi-ok { display: flex; align-items: center; gap: 7px; margin: 0; color: #15803d; font-weight: 800; font-size: .82rem; }
+.wompi-err { margin: 0; color: #b91c1c; font-weight: 700; font-size: .78rem; }
+.wompi-fallback {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 18px; border-radius: 12px; background: #1e1e1e; color: #fff;
+  font-size: .82rem; font-weight: 850; text-decoration: none;
+  transition: transform .16s ease, background .16s ease;
+}
+.wompi-fallback:hover { background: #2f2a1d; transform: translateY(-1px); }
+.wompi-medios { text-align: center; color: #8a8172; font-size: .68rem; }
+/* Wompi oficial: contenedor compacto, centrado, sin ocupar toda la pantalla. */
+.wompi-overlay { backdrop-filter: blur(4px); }
+.wompi-modal { max-width: 420px !important; max-height: 86vh !important; border-radius: 16px; }
+.wompi-container { max-width: 480px; margin-inline: auto; }
+.waybox-backdrop { background: rgba(15, 23, 42, .48); }
+.waybox-frame,
+.wompi-container iframe,
+iframe[src*="wompi"] {
+  display: block; max-width: 480px !important; max-height: 86vh !important;
+  margin-inline: auto; border-radius: 16px; background: #fff;
+}
+.wompi-loading-block { display: grid; justify-items: center; gap: 10px; }
+.wompi-cancel-escape {
+  min-height: 38px; padding: 8px 16px; border: 1px solid #d8cdbc; border-radius: 10px;
+  background: #fff; color: #1e1e1e; font-size: .78rem; font-weight: 850; cursor: pointer;
+}
+.wompi-cancel-escape:hover { border-color: #c6a45c; background: #faf8f5; }
+.wompi-toast {
+  position: fixed; z-index: 10000; top: 18px; right: 18px; width: min(420px, calc(100vw - 32px));
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  padding: 13px 15px; border: 1px solid #e6dec8; border-radius: 13px; background: #fff; color: #1e1e1e;
+  box-shadow: 0 18px 50px -22px rgba(15,23,42,.5); font-size: .78rem; line-height: 1.45; font-weight: 750;
+  pointer-events: none;
+}
+.wompi-toast button { pointer-events: auto; border: 0; background: transparent; color: #6b6459; font-size: 1.1rem; line-height: 1; cursor: pointer; }
+@media (max-width: 640px) { .wompi-toast { top: 12px; right: 12px; } }
+/* Fase 5: AI chat thinking indicator */
+.ai-chat-thinking-dots{display:inline-flex;gap:4px;margin-right:8px;vertical-align:middle}
+.ai-chat-thinking-dots span{width:6px;height:6px;border-radius:999px;background:currentColor;display:inline-block}

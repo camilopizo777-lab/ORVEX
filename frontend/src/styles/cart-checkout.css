@@ -1,0 +1,84 @@
+/* Checkout profesional ORVEX — datos de entrega y tarjetas de pago */
+.cart-delivery { display: grid; gap: 12px; padding: 14px; border: 1px solid #e8e0d0; border-radius: 14px; background: #faf8f5; }
+.cart-delivery-head { display: flex; align-items: flex-start; gap: 10px; }
+.cart-delivery-icon { display: grid; place-items: center; width: 32px; height: 32px; flex: 0 0 auto; border-radius: 9px; background: #1e1e1e; color: #c6a45c; }
+.cart-delivery-head h4 { margin: 0; font-size: .86rem; font-weight: 850; color: #1e1e1e; }
+.cart-delivery-head small { display: block; margin-top: 2px; font-size: .7rem; color: #6b6459; }
+.cart-delivery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cart-delivery-wide { grid-column: 1 / -1; }
+.cart-delivery-field { display: grid; gap: 4px; min-width: 0; }
+.cart-delivery-field > span { display: flex; align-items: center; gap: 4px; font-size: .68rem; font-weight: 800; color: #6b6459; }
+.cart-delivery-input {
+  width: 100%; min-height: 38px; padding: 8px 10px; border: 1px solid #ddd4c2;
+  border-radius: 9px; background: #fff; color: #1e1e1e; font-size: .76rem; font-family: inherit;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+.cart-delivery-input:focus { outline: none; border-color: #c6a45c; box-shadow: 0 0 0 3px rgba(198,164,92,.16); }
+.cart-delivery-input.es-invalido { border-color: #dc2626; background: #fef2f2; }
+.cart-delivery-field em { font-size: .66rem; font-style: normal; font-weight: 750; color: #dc2626; }
+.cart-save-address { display: inline-flex; align-items: center; gap: 6px; justify-self: start; border: 1px solid #b7dfc8; background: #f2fbf6; color: #15803d; font-size: .7rem; font-weight: 800; cursor: pointer; padding: 7px 10px; border-radius: 8px; }
+.cart-save-address:hover { background: #e8f7ef; color: #166534; }
+
+.cart-financial-summary { display: grid; gap: 8px; margin: 14px 0 12px; padding: 14px 0 0; border-top: 1px solid #ece5d8; }
+.cart-financial-summary > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: .78rem; color: #6b6459; }
+.cart-financial-summary strong { font-weight: 800; color: #1e1e1e; }
+.cart-financial-summary .cart-shipping-free { color: #15803d; font-size: .74rem; }
+.cart-financial-summary .cart-total-row {
+  margin-top: 4px; padding-top: 10px; border-top: 1px dashed #e6dec8;
+  font-size: .86rem; font-weight: 850; color: #1e1e1e;
+}
+.cart-financial-summary .cart-total-row strong { font-size: 1.12rem; font-weight: 900; }
+
+.cart-pay-cards { display: grid; gap: 9px; margin: 6px 0 12px; }
+.cart-pay-card {
+  display: flex; align-items: flex-start; gap: 11px; width: 100%; padding: 13px;
+  border: 1px solid #e6dec8; border-radius: 13px; background: #fff; text-align: left;
+  font-family: inherit; color: #1e1e1e; cursor: pointer;
+  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.cart-pay-card:hover { border-color: #c6a45c; }
+.cart-pay-card.activa, .cart-pay-card[aria-pressed="true"] { border-color: #c6a45c; background: #fdfaf3; box-shadow: 0 0 0 2px rgba(198,164,92,.14); }
+.cart-pay-radio { display: grid; place-items: center; width: 28px; height: 28px; flex: 0 0 auto; border-radius: 50%; background: #1e1e1e; color: #c6a45c; }
+.cart-pay-card-body { display: grid; gap: 4px; min-width: 0; }
+.cart-pay-card strong { font-size: .78rem; font-weight: 850; }
+.cart-pay-card small { font-size: .68rem; color: #6b6459; }
+.cart-pay-brands { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.cart-pay-brands em {
+  padding: 3px 7px; border: 1px solid #ece5d8; border-radius: 6px; background: #fff;
+  font-size: .6rem; font-style: normal; font-weight: 800; color: #6b6459;
+}
+
+/* 99 Envíos: transportadoras, guía y etiqueta */
+.n99-carriers { display: grid; gap: 6px; }
+.n99-carriers > strong { display: flex; align-items: center; gap: 6px; font-size: .72rem; color: #8a6d34; }
+.n99-carriers > small { font-size: .68rem; color: #6b6459; }
+.n99-carriers > .n99-error { color: #b91c1c; }
+.n99-carrier { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 9px 11px; border: 1px solid #e6dec8; border-radius: 10px; background: #fff; cursor: pointer; text-align: left; }
+.n99-carrier.seleccionada { border-color: #c6a45c; background: #fdfaf3; }
+.n99-carrier span { display: grid; gap: 2px; }
+.n99-carrier strong { font-size: .74rem; color: #1e1e1e; }
+.n99-carrier small { font-size: .64rem; color: #6b6459; }
+.n99-carrier b { font-size: .78rem; font-weight: 900; color: #1e1e1e; white-space: nowrap; }
+.n99-tracking { font-size: .7rem; color: #6b6459; }
+.n99-notice { display: flex; align-items: flex-start; gap: 5px; font-size: .68rem; line-height: 1.4; color: #6b6459; background: #f7f3ec; border: 1px solid #e6dec8; border-radius: 8px; padding: 7px 9px; }
+.cart-login-inline { margin-left: auto; flex: 0 0 auto; padding: 5px 10px; border: 0; border-radius: 7px; background: #1e1e1e; color: #fff; font-size: .68rem; font-weight: 850; cursor: pointer; }
+.admin-status-message { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.n99-label { display: inline-flex; align-items: center; gap: 5px; color: #15803d; font-size: .72rem; font-weight: 800; text-decoration: none; }
+.b2c-tracking { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0 0 7px; font-size: .7rem; color: #2563a8; }
+
+/* Wompi en checkout de tienda y panel del dueño */
+.store-wompi-card { border-color: #c6a45c !important; background: #fdfaf3 !important; }
+.store-wompi-card .wompi-icon { background: #1e1e1e; color: #c6a45c; }
+.store-wompi-brands { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.store-wompi-brands em {
+  padding: 3px 7px; border: 1px solid #ece5d8; border-radius: 6px; background: #fff;
+  font-size: .6rem; font-style: normal; font-weight: 800; color: #6b6459;
+}
+.store-wompi-active {
+  display: flex; align-items: center; gap: 11px; margin-bottom: 16px;
+  padding: 13px 15px; border: 1px solid #bbf7d0; border-radius: 12px; background: #f0fdf4;
+}
+.store-wompi-active-icon { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 auto; border-radius: 9px; background: #dcfce7; color: #15803d; }
+.store-wompi-active strong { display: block; font-size: .8rem; font-weight: 850; color: #166534; }
+.store-wompi-active small { display: block; margin-top: 2px; font-size: .72rem; color: #15803d; }
+.store-wompi-hint { font-size: .74rem; color: #15803d; }

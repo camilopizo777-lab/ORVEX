@@ -1,0 +1,51 @@
+referencia,producto,stock_central,precio_COP,precio_VES,precio_USD_Ecuador,precio_USD_Panama
+DEMO-ELEC-001,Licuadora compacta de 1.5 L,10,119900,35819,38,40
+DEMO-ELEC-002,Freidora de aire digital de 5 L,10,249900,54671,58,62
+DEMO-ELEC-003,Horno tostador de convección,10,219900,51844,55,58
+DEMO-ELEC-004,Cafetera de goteo programable,10,139900,30164,32,35
+DEMO-ELEC-005,Hervidor eléctrico de acero de 1.7 L,10,89900,23565,25,28
+DEMO-ELEC-006,Batidora de pedestal de 4 L,10,329900,73524,78,82
+DEMO-ELEC-007,Ventilador de mesa oscilante,10,129900,32991,35,38
+DEMO-ELEC-008,Plancha de vapor con suela cerámica,10,99900,25450,27,30
+DEMO-ELEC-009,Aspiradora compacta ciclónica,10,250000,67868,72,79
+DEMO-ELEC-010,Horno microondas digital de 20 L,10,349900,74466,79,85
+DEMO-ROPA-001,Camiseta de algodón de manga corta,10,49900,12254,13,15
+DEMO-ROPA-002,Pantalón jogger de corte clásico,10,89900,21680,23,26
+DEMO-ROPA-003,Chaqueta liviana con cierre frontal,10,129900,32049,34,38
+DEMO-ROPA-004,Vestido casual de manga corta,10,99900,25450,27,30
+DEMO-ROPA-005,Sudadera unisex de cuello redondo,10,109900,27336,29,32
+DEMO-ROPA-006,Camisa casual de manga larga,10,89900,22623,24,27
+DEMO-ROPA-007,Pantalón recto de uso diario,10,109900,27336,29,32
+DEMO-ROPA-008,Polo de algodón con cuello tejido,10,69900,17910,19,21
+DEMO-ROPA-009,Chaqueta deportiva con capucha,10,159900,39590,42,46
+DEMO-ROPA-010,Blusa casual de corte relajado,10,69900,17910,19,21
+DEMO-ACCE-001,Reloj digital deportivo básico,10,59900,15082,16,18
+DEMO-ACCE-002,Gafas de sol de montura clásica,10,49900,13197,14,16
+DEMO-ACCE-003,Mochila urbana de compartimento doble,10,119900,30164,32,35
+DEMO-ACCE-004,Cartera compacta con cierre,10,49900,13197,14,16
+DEMO-ACCE-005,Cinturón ajustable de hebilla metálica,10,39900,10369,11,13
+DEMO-ACCE-006,Bolso cruzado de uso diario,10,79900,20737,22,25
+DEMO-ACCE-007,Gorra de visera curva,10,39900,10369,11,13
+DEMO-ACCE-008,Estuche organizador de viaje,10,39900,10369,11,13
+DEMO-ACCE-009,Billetera plegable de perfil delgado,10,39900,10369,11,13
+DEMO-ACCE-010,Paraguas plegable de apertura manual,10,49900,13197,14,16
+DEMO-MAQU-001,Taladro percutor eléctrico de 13 mm,10,299900,74466,79,85
+DEMO-MAQU-002,Esmeril angular de 4.5 pulgadas,10,179900,45245,48,52
+DEMO-MAQU-003,Compresor de aire portátil de 24 L,10,599900,155531,165,175
+DEMO-MAQU-004,Hidrolavadora compacta de uso general,10,399900,103687,110,119
+DEMO-MAQU-005,Sierra circular eléctrica de 7.25 pulgadas,10,329900,86720,92,99
+DEMO-MAQU-006,Soldador inversor compacto,10,349900,89548,95,102
+DEMO-MAQU-007,Bomba de agua periférica de uso general,10,169900,43360,46,50
+DEMO-MAQU-008,Mezcladora eléctrica para mortero,10,449900,117826,125,135
+DEMO-MAQU-009,Gato hidráulico de botella de 5 toneladas,10,99900,26393,28,31
+DEMO-MAQU-010,Generador portátil de uso general,10,1199900,311062,330,350
+DEMO-UTEN-001,Juego de cuchillos de cocina de 5 piezas,10,49900,13197,14,16
+DEMO-UTEN-002,Set de recipientes herméticos de 8 piezas,10,59900,16024,17,19
+DEMO-UTEN-003,Olla de acero inoxidable de 24 cm,10,89900,23565,25,28
+DEMO-UTEN-004,Sartén antiadherente de 28 cm,10,69900,18852,20,22
+DEMO-UTEN-005,Tabla de corte reversible de cocina,10,29900,8483,9,10
+DEMO-UTEN-006,Juego de cucharones y espátulas de 6 piezas,10,39900,11311,12,14
+DEMO-UTEN-007,Báscula digital de cocina,10,49900,13197,14,16
+DEMO-UTEN-008,Colador de acero inoxidable de 20 cm,10,24900,7541,8,9
+DEMO-UTEN-009,Set de vasos reutilizables de 6 piezas,10,39900,11311,12,14
+DEMO-UTEN-010,Termo de acero inoxidable de 750 ml,10,59900,16024,17,19

@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.orvex.app",
+      "sha256_cert_fingerprints": [
+        "86:94:10:78:89:33:67:53:C9:29:D5:AB:E5:69:29:9D:89:CF:97:47:50:AF:BA:ED:18:1F:DE:B7:56:31:F9:D2"
+      ]
+    }
+  }
+]

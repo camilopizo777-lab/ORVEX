@@ -1,0 +1,24 @@
+/* Badges de medios de pago — nitidez vectorial en cualquier densidad */
+.payment-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.payment-logo-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 38px; padding: 0 6px;
+  border: 1px solid #E5E7EB; border-radius: 6px; background: #fff;
+  flex: 0 0 auto; overflow: hidden;
+}
+.payment-logo-badge svg { display: block; width: auto; max-width: 100%; height: auto; }
+.payment-logos-sm .payment-logo-badge { min-width: 34px; }
+.payment-logos-md .payment-logo-badge { min-width: 46px; }
+.payment-logos-md .payment-logo-badge svg { max-height: 22px; }
+
+.marketplace-footer-payments {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+  padding: 12px 0; border-top: 1px solid rgba(229, 231, 235, .7);
+}
+.marketplace-footer-payments > span { font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #6b6459; }
+
+@media (max-width: 640px) {
+  .payment-logos { gap: 4px; }
+  .payment-logo-badge { padding: 0 4px; min-width: 30px; }
+  .marketplace-footer-payments { justify-content: center; }
+}

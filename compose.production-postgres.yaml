@@ -1,0 +1,26 @@
+﻿# Override de PRODUCCIÓN: PostgreSQL gestionado/externo para ORVEX.
+# Uso (ejemplo):
+#   docker compose -f compose.yaml -f compose.production-media.yaml -f compose.production-postgres.yaml -f compose.ai.yaml up -d --build
+#
+# Requiere variables en el entorno/secret manager (NO hardcodear credenciales):
+#   PG_HOST, PG_PORT, PG_DATABASE, PG_USER, PG_PASSWORD
+services:
+  orvex_backend:
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: ${PG_HOST:?Debes definir PG_HOST}
+      DB_PORT: ${PG_PORT:-5432}
+      DB_DATABASE: ${PG_DATABASE:?Debes definir PG_DATABASE}
+      DB_USERNAME: ${PG_USER:?Debes definir PG_USER}
+      DB_PASSWORD: ${PG_PASSWORD:?Debes definir PG_PASSWORD}
+      QUEUE_CONNECTION: ${QUEUE_CONNECTION:-database}
+
+  orvex_queue:
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: ${PG_HOST:?Debes definir PG_HOST}
+      DB_PORT: ${PG_PORT:-5432}
+      DB_DATABASE: ${PG_DATABASE:?Debes definir PG_DATABASE}
+      DB_USERNAME: ${PG_USER:?Debes definir PG_USER}
+      DB_PASSWORD: ${PG_PASSWORD:?Debes definir PG_PASSWORD}
+      QUEUE_CONNECTION: ${QUEUE_CONNECTION:-database}

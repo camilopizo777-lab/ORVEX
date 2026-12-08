@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 128" role="img" aria-label="ORVEX B2B">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F5B301"/>
+      <stop offset="0.55" stop-color="#EAAE00"/>
+      <stop offset="1" stop-color="#C98A00"/>
+    </linearGradient>
+  </defs>
+  <rect width="460" height="128" rx="20" fill="url(#gold)"/>
+  <g transform="translate(14 16) scale(0.19)">
+    <path d="M60 150 C60 78 116 34 190 34 C264 34 320 78 320 150 C320 176 306 196 286 208 L94 208 C72 196 60 176 60 150 Z" fill="#16202E"/>
+    <path d="M190 36 C190 80 190 140 190 206" stroke="#F5B301" stroke-width="7" fill="none"/>
+    <path d="M132 52 C152 96 158 150 152 206" stroke="#F5B301" stroke-width="6" fill="none" opacity=".75"/>
+    <path d="M248 52 C228 96 222 150 228 206" stroke="#F5B301" stroke-width="6" fill="none" opacity=".75"/>
+    <path d="M64 198 C30 196 8 210 4 228 C2 240 16 248 40 246 L286 226 C300 225 306 214 300 206 Z" fill="#FFFFFF"/>
+    <path d="M132 214 L190 156 L232 190 L330 84" stroke="#FFFFFF" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M282 84 L334 82 L332 134 Z" fill="#FFFFFF"/>
+    <circle cx="190" cy="24" r="10" fill="#F5B301"/>
+  </g>
+  <text x="118" y="66" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="50" letter-spacing="2">ORVEX</text>
+  <text x="120" y="104" fill="#16202E" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="30" letter-spacing="9">B2B</text>
+</svg>
